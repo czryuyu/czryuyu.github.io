@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>陈贞如 · 产品设计师</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================================
+                   CSS 变量 & 重置
+                   ============================================================ */
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-card: #fafafc;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #86868b;
+            --border-light: #d2d2d7;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 12px 48px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.12);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+        }
+        [data-theme="dark"] {
+            --bg: #0d0d0f;
+            --bg-secondary: #1a1a1e;
+            --bg-card: #16161a;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --text-tertiary: #6e6e73;
+            --border-light: #2c2c30;
+            --accent: #2997ff;
+            --accent-hover: #4a9fff;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 12px 48px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.4s, color 0.4s;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            display: block;
+            max-width: 100%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== 滚动进度条 ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 999;
+            transition: width 0.1s;
+        }
+
+        /* ===== 导航 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 14px 0;
+            transition: background 0.4s;
+        }
+        [data-theme="dark"] .navbar {
+            background: rgba(13, 13, 15, 0.8);
+            border-bottom-color: rgba(255, 255, 255, 0.06);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 650;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-weight: 300;
+            color: var(--text-tertiary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            font-weight: 450;
+            color: var(--text-secondary);
+        }
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 16px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: 0.3s;
+            font-family: var(--font);
+        }
+        .theme-toggle:hover {
+            background: var(--border-light);
+            color: var(--text-primary);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        /* ===== 英雄区 ===== */
+        .hero {
+            padding: 140px 0 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        /* 小装饰：背景光晕 */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            margin: 0 auto 28px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            color: var(--text-tertiary);
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--border-light);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .hero-avatar:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-md);
+        }
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 650;
+            letter-spacing: -2px;
+            line-height: 1.08;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), #6b8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subhead {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+        .hero .bio {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin: 12px auto 0;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 64px;
+            margin-top: 44px;
+        }
+        .hero-stats .stat-item {
+            position: relative;
+        }
+        .hero-stats .stat-item::after {
+            content: '';
+            position: absolute;
+            right: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 30px;
+            background: var(--border-light);
+        }
+        .hero-stats .stat-item:last-child::after {
+            display: none;
+        }
+        .hero-stats .num {
+            font-size: 36px;
+            font-weight: 650;
+            letter-spacing: -1px;
+        }
+        .hero-stats .label {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== 分类标签 ===== */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0 56px 0;
+            flex-wrap: wrap;
+        }
+        .filter-tabs button {
+            background: var(--bg-secondary);
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font);
+        }
+        .filter-tabs button:hover {
+            background: var(--border-light);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+        .filter-tabs button.active {
+            background: var(--text-primary);
+            color: var(--bg);
+        }
+
+        /* ===== 作品区块 ===== */
+        .section {
+            padding: 40px 0 60px 0;
+        }
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            margin-bottom: 40px;
+        }
+        .section-label h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-label h2 .badge {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+            background: var(--bg-secondary);
+            padding: 2px 14px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+        .section-label .sub {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        /* ===== 卡片设计 ===== */
+        .project-card {
+            cursor: pointer;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.5s ease;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            opacity: 0;
+            transform: translateY(40px);
+            position: relative;
+        }
+        /* 卡片顶部彩色装饰线 */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #6b8cff, var(--accent));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* 卡片主图区域 - 比例调小 */
+        .project-card .image-wrap {
+            aspect-ratio: 16/10;
+            background: var(--bg-secondary);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            font-size: 14px;
+            position: relative;
+        }
+        .project-card .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .project-card:hover .image-wrap img {
+            transform: scale(1.04);
+        }
+
+        /* 轮播容器 - 在卡片内 */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+            width: 100%;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            z-index: 5;
+            font-family: var(--font);
+        }
+        [data-theme="dark"] .carousel-btn {
+            background: rgba(30, 30, 35, 0.8);
+            color: #f5f5f7;
+        }
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-50%) scale(1.05);
+        }
+        [data-theme="dark"] .carousel-btn:hover {
+            background: rgba(50, 50, 55, 0.95);
+        }
+        .carousel-btn.prev {
+            left: 12px;
+        }
+        .carousel-btn.next {
+            right: 12px;
+        }
+        .carousel-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+        }
+        .carousel-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .carousel-dots span.active {
+            background: #ffffff;
+            width: 24px;
+            border-radius: 4px;
+        }
+        [data-theme="dark"] .carousel-dots span {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        [data-theme="dark"] .carousel-dots span.active {
+            background: #ffffff;
+        }
+
+        .project-card .info {
+            padding: 18px 22px 22px;
+        }
+        .project-card .info h3 {
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .project-card .info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .project-card .info .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .project-card .info .tags span {
+            font-size: 11px;
+            font-weight: 500;
+            background: var(--bg-secondary);
+            padding: 3px 14px;
+            border-radius: 30px;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 12px 0 4px 0;
+        }
+        .sub-grid .sub-item {
+            aspect-ratio: 1/1;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            transition: transform 0.3s ease;
+        }
+        .sub-grid .sub-item:hover {
+            transform: scale(1.04);
+        }
+        .sub-grid .sub-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== 品牌墙 ===== */
+        .brand-wall {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .brand-wall::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 113, 227, 0.03), transparent 60%);
+            pointer-events: none;
+        }
+        .brand-wall h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .brand-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px 56px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 450;
+            position: relative;
+        }
+        .brand-logos span {
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+        .brand-logos span:hover {
+            opacity: 1;
+            background: var(--bg);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 关于我 ===== */
+        .about-section {
+            padding: 80px 0 60px 0;
+            border-top: 1px solid var(--border-light);
+            margin-top: 20px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+        }
+        .about-grid h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+        .about-grid p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0 20px 0;
+        }
+        .skill-tags span {
+            background: var(--bg-secondary);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        .skill-tags span:hover {
+            background: var(--border-light);
+            transform: translateY(-2px);
+        }
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+            margin-top: 8px;
+        }
+        .contact-row a {
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: color 0.3s;
+        }
+        .contact-row a:hover {
+            color: var(--accent);
+        }
+        .contact-row .hint {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+        /* 个人二维码占位 - 小巧思 */
+        .qr-placeholder {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border: 1px dashed var(--border-light);
+            margin-top: 12px;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            padding: 48px 0 32px 0;
+            border-top: 1px solid var(--border-light);
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer h4 {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+        .footer p,
+        .footer a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 2;
+        }
+        .footer a:hover {
+            color: var(--text-primary);
+        }
+        .footer .brand {
+            font-size: 18px;
+            font-weight: 650;
+            margin-bottom: 6px;
+        }
+        .footer .brand span {
+            font-weight: 300;
+            color: var(--text-tertiary);
+        }
+        .footer .brand-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 280px;
+        }
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid var(--border-light);
+            padding-top: 20px;
+            margin-top: 8px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== 弹窗 ===== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .lightbox.open {
+            display: flex;
+        }
+        .lightbox-content {
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 40px 44px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: fadeUp 0.4s ease;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .lightbox-content .close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: var(--bg-secondary);
+            border: none;
+            font-size: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: 0.2s;
+            font-family: var(--font);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-content .close:hover {
+            background: var(--border-light);
+            transform: rotate(90deg);
+        }
+        .lightbox-content h2 {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .lightbox-content .lb-sub {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        .lightbox-content .lb-body {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .lightbox-content .lb-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0 8px 0;
+        }
+        .lightbox-content .lb-images img {
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+        .lightbox-content .lb-images img:hover {
+            transform: scale(1.02);
+        }
+
+        /* ============================================================
+                   响应式
+                   ============================================================ */
+        @media (max-width: 820px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .hero-stats {
+                gap: 32px;
+                flex-wrap: wrap;
+            }
+            .hero-stats .stat-item::after {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .footer {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+            .project-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                padding: 20px 24px;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: var(--shadow-md);
+            }
+            .hamburger {
+                display: flex;
+            }
+            .lightbox-content {
+                padding: 28px 20px;
+            }
+            .lightbox-content .lb-images {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 540px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero .subhead {
+                font-size: 18px;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .sub-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .footer {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .brand-logos {
+                gap: 20px 28px;
+                font-size: 13px;
+            }
+            .filter-tabs button {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+            .lightbox-content .lb-images {
+                grid-template-columns: 1fr;
+            }
+            .section-label {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .section-label h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 滚动进度条 ===== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ===== 导航 ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">陈贞如 <span>·</span> 产品设计</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#cultural">文创衍生</a>
+                <a href="#hardware">硬件周边</a>
+                <a href="#visual">品牌视觉</a>
+                <a href="#about">关于</a>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">🌓</button>
+                <button class="hamburger" id="hamburger" aria-label="菜单">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== 英雄区 ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-avatar">
+                <img src="https://img.imgdd.com/2f3bcbe2-d7ab-40fc-8ba6-5a85df39423c.png" alt="陈贞如头像">
+            </div>
+            <h1>陈<span class="highlight">贞如</span></h1>
+            <p class="subhead">产品设计师 · 8年经验</p>
+            <p class="bio">深耕IP衍生品与文创设计，从概念到落地，专注有温度的产品体验。</p>
+            <div class="hero-stats">
+                <div class="stat-item"><div class="num">100+</div><div class="label">联名周边落地</div></div>
+                <div class="stat-item"><div class="num">8</div><div class="label">年行业经验</div></div>
+                <div class="stat-item"><div class="num">16</div><div class="label">完整项目</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 筛选标签 ===== -->
+    <div class="container">
+        <div class="filter-tabs">
+            <button class="active" data-filter="all">全部</button>
+            <button data-filter="cultural">文创衍生品</button>
+            <button data-filter="hardware">硬件周边</button>
+            <button data-filter="visual">品牌视觉</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 一、文创衍生品 -->
+    <!-- ============================================================ -->
+    <section id="cultural" class="section">
+        <div class="container">
+            <div class="section-label">
+                <h2>文创衍生品 <span class="badge">文旅 + 定制</span></h2>
+                <span class="sub">文化 · 创意 · 落地</span>
+            </div>
+
+            <p style="font-size:15px; font-weight:500; color:var(--text-tertiary); margin-bottom:24px; letter-spacing:0.5px;">✦ 文旅板块</p>
+
+            <!-- 项目1: 武当山 -->
+            <div class="project-card" data-category="cultural">
+                <div class="image-wrap">
+                    <img src="https://img.imgdd.com/4fa723f5-888f-467e-9df9-580ae62d32f6.jpg" alt="武当山文创主KV">
+                </div>
+                <div class="info">
+                    <h3>武当山文创</h3>
+                    <p>主KV插画 · 书签 · 丝巾 · 尺子 · 鼠标垫 · 香薰</p>
+                    <div class="tags"><span>文旅</span><span>IP衍生</span></div>
+                    <div class="sub-grid">
+                        <div class="sub-item"><img src="https://img.imgdd.com/ed74753c-7d02-49ab-aa7d-71033d5a0f6e.jpg" alt="武当山书签"></div>
+                        <div class="sub-item"><img src="https://img.imgdd.com/5a60e41e-033c-4494-b0c9-bb343fda870b.jpg" alt="武当山丝巾"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目2: 故宫系列 - 轮播 -->
+            <div class="project-card" data-category="cultural">
+                <div class="carousel-container" data-carousel="gugong">
+                    <div class="carousel-track">
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/b3d91fc6-2667-40a9-ac7e-6ea0dc70656a.png" alt="故宫系列1"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/4eddc33e-3c39-4d13-9d6b-559d56f93140.jpg" alt="故宫系列2"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/b2f0c29d-1b5d-4ee1-b171-712551481ce0.jpg" alt="故宫系列3"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/b52d7d3f-abd6-4ce3-bfad-aed1f0d7ae1b.jpg" alt="故宫系列4"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/1b7370f2-288f-4b8b-bfbd-8d5f94827436.jpg" alt="故宫系列5"></div>
+                    </div>
+                    <button class="carousel-btn prev" data-carousel="gugong">‹</button>
+                    <button class="carousel-btn next" data-carousel="gugong">›</button>
+                    <div class="carousel-dots" data-carousel="gugong"></div>
+                </div>
+                <div class="info">
+                    <h3>故宫系列</h3>
+                    <p>四季流沙杯垫 · 花环书签 · 《爱莲说》书签 · 鲤鱼杯垫</p>
+                    <div class="tags"><span>文旅</span><span>故宫</span></div>
+                </div>
+            </div>
+
+            <!-- 项目3: 山西文创 - 轮播 -->
+            <div class="project-card" data-category="cultural">
+                <div class="carousel-container" data-carousel="shanxi">
+                    <div class="carousel-track">
+                        <div class="carousel-slide"><img src="03-山西-包装合集1.jpg" alt="山西文创合集"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/54d36aab-fdf1-41b4-aea0-d3d759055d80.jpg" alt="山西文创1"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/aea91868-3da4-4a58-858b-c15448f9dad3.jpg" alt="山西文创2"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/36b5ab88-fdde-4033-9245-d0e06bacb252.jpg" alt="山西文创3"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/e8efb378-9b9e-42a0-ae18-437937cf0d4c.jpg" alt="山西文创4"></div>
+                        <div class="carousel-slide"><img src="https://img.imgdd.com/acdc2203-7972-47f6-bc92-027fe440d755.jpg" alt="山西文创5"></div>
+                    </div>
+                    <button class="carousel-btn prev" data-carousel="shanxi">‹</button>
+                    <button class="carousel-btn next" data-carousel="shanxi">›</button>
+                    <div class="carousel-dots" data-carousel="shanxi"></div>
+                </div>
+                <div class="info">
+                    <h3>山西文创包装</h3>
+                    <p>四季系列 · 异形包装 · 晋商少奶奶旋转冰箱贴</p>
+                    <div class="tags"><span>文旅</span><span>包装</span></div>
+                </div>
+            </div>
+
+            <p style="font-size:15px; font-weight:500; color:var(--text-tertiary); margin:48px 0 24px 0; letter-spacing:0.5px;">✦ 定制板块</p>
+
+            <!-- 项目4: 兵器徽章 -->
+            <div class="project-card" data-category="cultural">
+                <div class="image-wrap">
+                    <img src="https://img.imgdd.com/a08dda1e-0266-4e41-9eca-e49cc8be2c5c.png" alt="兵器徽章主图">
+                </div>
+                <div class="info">
+                    <h3>兵器徽章系列</h3>
+                    <p>坦克 · 狙击枪 · 作战场景</p>
+                    <div class="tags"><span>定制</span><span>徽章</span></div>
+                    <div class="sub-grid">
+                        <div class="sub-item"><img src="https://img.imgdd.com/a1d4b4c2-46aa-4787-b560-42a8ab158a38.png" alt="坦克徽章"></div>
+                        <div class="sub-item"><img src="https://img.imgdd.com/21519561-a755-4b6b-b5b7-cb12f79ae144.png" alt="狙击枪徽章"></div>
+                        <div class="sub-item"><img src="https://img.imgdd.com/a1b6013f-2f14-456d-9ab3-3bb98cd76f66.png" alt="作战场景1"></div>
+                        <div class="sub-item"><img src="https://img.imgdd.com/2c98b598-50c1-4082-ad9d-a132483cc03a.png" alt="作战场景2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目5: 礼盒系列 -->
+            <div class="project-card" data-category="cultural">
+                <div class="image-wrap">
+                    <img src="https://img.imgdd.com/77ecd826-4d94-4b29-8678-f81aa1b600fc.jpg" alt="红色文创主图">
+                </div>
+                <div class="info">
+                    <h3>礼盒系列</h3>
+                    <p>红色文创套装 · 行走的力量</p>
+                    <div class="tags"><span>定制</span><span>礼盒</span></div>
+                    <div class="sub-grid">
+                        <div class="sub-item"><img src="https://img.imgdd.com/406cfd70-cf59-48e7-963f-107888aa5eda.jpg" alt="行走的力量"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 二、硬件周边 -->
+    <!-- ============================================================ -->
+    <section id="hardware" class="section" style="background:var(--bg-secondary); padding:60px 0;">
+        <div class="container">
+            <div class="section-label">
+                <h2>硬件配套周边 <span class="badge">产品 + 物料</span></h2>
+                <span class="sub">设计 · 统筹 · 落地</span>
+            </div>
+            <div class="project-grid">
+                <div class="project-card" data-category="hardware">
+                    <div class="image-wrap">
+                        <img src="https://img.imgdd.com/391ae104-ec11-4d6b-b650-dc2d24c674d9.jpg" alt="词典笔界面设计">
+                    </div>
+                    <div class="info">
+                        <h3>新东方×商务印书馆词典笔</h3>
+                        <p>交互设计 · 界面设计 · 物料统筹 · 产品拍摄</p>
+                        <div class="tags"><span>硬件</span><span>UI/UX</span></div>
+                        <div class="sub-grid">
+                            <div class="sub-item"><img src="https://img.imgdd.com/b44e3106-e28e-462a-b4f2-918146c3ae1b.jpg" alt="词典笔物料"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/13918590-10cf-4294-ad80-0b63ae31d009.jpg" alt="词典笔规范"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/8317d7c3-5070-437c-b2ee-b35085907f32.jpg" alt="词典笔拍摄"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/15c2de2c-d2f8-4746-986c-1b87b090f898.jpg" alt="词典笔L1 Pro"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="hardware">
+                    <div class="image-wrap">
+                        <img src="https://img.imgdd.com/af5e9346-ad58-4baf-8535-590780bf240c.png" alt="学习耳机主图">
+                    </div>
+                    <div class="info">
+                        <h3>新东方学习耳机 XDF-E2</h3>
+                        <p>功能规划 · 测试验收 · 物料统筹</p>
+                        <div class="tags"><span>硬件</span><span>产品</span></div>
+                        <div class="sub-grid">
+                            <div class="sub-item"><img src="https://img.imgdd.com/eebb39ec-998d-4c7f-b7a2-e9d63e3e1b3a.png" alt="耳机功能"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/ef1e7405-ccaa-489f-a061-e51c041fe6d1.png" alt="耳机测试"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/4b855d87-473d-45dc-a2b9-0702258a85fd.png" alt="耳机物料"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="hardware">
+                    <div class="image-wrap">
+                        <img src="https://img.imgdd.com/d4946a58-614b-4a2f-8545-64ed8aa0d7ab.jpg" alt="衍生款耳机主图">
+                    </div>
+                    <div class="info">
+                        <h3>衍生款耳机</h3>
+                        <p>ID升级 · 物料制作</p>
+                        <div class="tags"><span>硬件</span><span>ID设计</span></div>
+                        <div class="sub-grid">
+                            <div class="sub-item"><img src="https://img.imgdd.com/ae32daf8-5d9a-4f0c-847b-b672dbf66b04.jpg" alt="衍生耳机细节"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 三、品牌视觉 -->
+    <!-- ============================================================ -->
+    <section id="visual" class="section">
+        <div class="container">
+            <div class="section-label">
+                <h2>品牌视觉 <span class="badge">海报 · UI · 地图</span></h2>
+                <span class="sub">视觉 · 创意 · 表达</span>
+            </div>
+            <div class="project-grid">
+                <div class="project-card" data-category="visual">
+                    <div class="image-wrap">
+                        <img src="https://img.imgdd.com/fbc22e64-75f2-4899-b4f5-12703833055a.jpg" alt="繁花似锦海报1">
+                    </div>
+                    <div class="info">
+                        <h3>繁花似锦系列海报</h3>
+                        <p>主视觉设计 · 郁金香系列</p>
+                        <div class="tags"><span>视觉</span><span>海报</span></div>
+                        <div class="sub-grid">
+                            <div class="sub-item"><img src="https://img.imgdd.com/db3ae5ed-e257-4839-a334-961acb133f34.jpg" alt="繁花似锦2"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/bd46a345-e7c3-4a3b-ba37-8899cf229ba5.jpg" alt="繁花似锦3"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/5accb076-fb78-4215-b564-83d20f87a498.jpg" alt="繁花似锦4"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="visual">
+                    <div class="image-wrap">
+                        <img src="https://img.imgdd.com/05ccf456-eaa8-4025-9def-856346d8a377.jpg" alt="IP MART主图">
+                    </div>
+                    <div class="info">
+                        <h3>IP MART 小程序系列</h3>
+                        <p>女神节海报 · 春日弹窗 · 促销Banner</p>
+                        <div class="tags"><span>视觉</span><span>UI</span></div>
+                        <div class="sub-grid">
+                            <div class="sub-item"><img src="https://img.imgdd.com/cab7a400-903d-4b3d-be95-5b7b70a50fbf.jpg" alt="IP MART弹窗"></div>
+                            <div class="sub-item"><img src="https://img.imgdd.com/30b222f5-d0d2-4fd0-9415-29e384ce2924.jpg" alt="IP MART Banner"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="visual">
+                    <div class="image-wrap">
+                        <img src="https://img.imgdd.com/2b0c5f25-ba6e-494f-95d0-6778ba7d6d3c.png" alt="河北地图主图">
+                    </div>
+                    <div class="info">
+                        <h3>河北地图系列海报</h3>
+                        <p>13个城市系列</p>
+                        <div class="tags"><span>视觉</span><span>地图</span></div>
+                        <div class="sub-grid">
+                            <div class="sub-item"><img src="https://img.imgdd.com/8d17312f-f340-4bfa-ac58-1b1bf621c4c3.png" alt="河北地图2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 品牌合作墙 ===== -->
+    <div class="container">
+        <div class="brand-wall">
+            <h3>✦ 合作品牌 ✦</h3>
+            <div class="brand-logos">
+                <span>新东方</span>
+                <span>商务印书馆</span>
+                <span>故宫博物院</span>
+                <span>武当山</span>
+                <span>山西文旅</span>
+                <span>IP MART</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 关于我 -->
+    <!-- ============================================================ -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <h2>关于我</h2>
+                    <p><strong>陈贞如</strong> · 产品设计师，8年行业经验。</p>
+                    <p>深耕IP衍生品设计开发，擅长年度产品系列规划、全流程设计统筹、多品类工艺落地与供应链品控。覆盖杯具、家居、徽章等生活文创品类，累计落地100+款品牌限定联名周边。</p>
+                    <div class="skill-tags">
+                        <span>产品线规划</span>
+                        <span>设计管理</span>
+                        <span>工艺打样</span>
+                        <span>供应链</span>
+                        <span>竞品分析</span>
+                    </div>
+                    <div class="contact-row">
+                        <a href="tel:15718306782">📞 15718306782</a>
+                        <a href="mailto:1186120902@qq.com">✉️ 1186120902@qq.com</a>
+                        <span class="hint">微信同号</span>
+                    </div>
+                    <div class="qr-placeholder">
+                        <span>📱</span> 扫码加微信 · 备注“作品集”
+                    </div>
+                </div>
+                <div>
+                    <h2>经历</h2>
+                    <p><strong>岭南师范学院</strong> · 工业设计本科</p>
+                    <p style="font-size:14px; color:var(--text-tertiary); margin-top:-4px;">2018.10 - 2021.05</p>
+                    <p style="margin-top:16px;"><strong>深圳加一加一</strong> · 文创产品设计师</p>
+                    <p style="font-size:14px; color:var(--text-tertiary); margin-top:-4px;">2021.08 - 2022.05</p>
+                    <p style="margin-top:12px;"><strong>深圳瑞东文化</strong> · 设计组长</p>
+                    <p style="font-size:14px; color:var(--text-tertiary); margin-top:-4px;">2022.10 - 2023.11</p>
+                    <p style="margin-top:12px;"><strong>深圳安盾授权管理</strong> · 产品设计师</p>
+                    <p style="font-size:14px; color:var(--text-tertiary); margin-top:-4px;">2024.01 - 至今</p>
+                    <p style="margin-top:12px;"><strong>北京新东方大愚文化</strong> · 产品经理</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div>
+                <div class="brand">陈贞如 <span>·</span> 产品设计</div>
+                <p class="brand-desc">深耕IP衍生品与文创设计，从概念到落地，专注有温度的产品体验。</p>
+                <p style="margin-top:12px; font-size:13px; color:var(--text-tertiary);">© 2026 陈贞如 · 作品集</p>
+            </div>
+            <div>
+                <h4>联系</h4>
+                <p>📞 15718306782</p>
+                <p>✉️ 1186120902@qq.com</p>
+                <p style="color:var(--text-tertiary);">微信同号</p>
+            </div>
+            <div>
+                <h4>导航</h4>
+                <p><a href="#cultural">文创衍生品</a></p>
+                <p><a href="#hardware">硬件周边</a></p>
+                <p><a href="#visual">品牌视觉</a></p>
+                <p><a href="#about">关于我</a></p>
+            </div>
+            <div>
+                <h4>合作</h4>
+                <p>品牌联名 · 产品设计</p>
+                <p>文创开发 · 视觉统筹</p>
+                <p style="color:var(--text-tertiary);">欢迎咨询</p>
+            </div>
+            <div class="footer-bottom">设计作品集 · 陈贞如 · 2023-2026</div>
+        </div>
+    </footer>
+
+    <!-- ===== 弹窗 ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="close" id="lightboxClose">✕</button>
+            <h2 id="lbTitle">项目标题</h2>
+            <p class="lb-sub" id="lbSub">项目描述</p>
+            <div class="lb-body" id="lbBody">详细内容</div>
+            <div class="lb-images" id="lbImages"></div>
+        </div>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // ============================================================
+        // 1. 滚动进度条
+        // ============================================================
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // ============================================================
+        // 2. 滚动触发动画 (Intersection Observer)
+        // ============================================================
+        const cards = document.querySelectorAll('.project-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        cards.forEach(card => observer.observe(card));
+
+        // ============================================================
+        // 3. 深色/浅色模式
+        // ============================================================
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            if (current === 'dark') {
+                html.removeAttribute('data-theme');
+                themeToggle.textContent = '🌓';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+        });
+
+        // ============================================================
+        // 4. 分类筛选
+        // ============================================================
+        const filterBtns = document.querySelectorAll('.filter-tabs button');
+        const allCards = document.querySelectorAll('.project-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                allCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        card.classList.remove('visible');
+                        setTimeout(() => card.classList.add('visible'), 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ============================================================
+        // 5. 移动端汉堡菜单
+        // ============================================================
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ============================================================
+        // 6. 轮播功能
+        // ============================================================
+        document.querySelectorAll('.carousel-container').forEach(container => {
+            const track = container.querySelector('.carousel-track');
+            const slides = container.querySelectorAll('.carousel-slide');
+            const prevBtn = container.querySelector('.carousel-btn.prev');
+            const nextBtn = container.querySelector('.carousel-btn.next');
+            const dotsContainer = container.querySelector('.carousel-dots');
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+
+            // 创建小圆点
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                if (i === 0) dot.classList.add('active');
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+            const dots = dotsContainer.querySelectorAll('span');
+
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                currentIndex = index;
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex - 1);
+            });
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex + 1);
+            });
+
+            // 自动播放 (间隔4秒)
+            let autoplay = setInterval(() => goToSlide(currentIndex + 1), 4000);
+            container.addEventListener('mouseenter', () => clearInterval(autoplay));
+            container.addEventListener('mouseleave', () => {
+                autoplay = setInterval(() => goToSlide(currentIndex + 1), 4000);
+            });
+        });
+
+        // ============================================================
+        // 7. 弹窗
+        // ============================================================
+        const lightbox = document.getElementById('lightbox');
+        const lbTitle = document.getElementById('lbTitle');
+        const lbSub = document.getElementById('lbSub');
+        const lbBody = document.getElementById('lbBody');
+        const lbImages = document.getElementById('lbImages');
+        const lbClose = document.getElementById('lightboxClose');
+
+        allCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.info h3')?.textContent || '项目';
+                const desc = this.querySelector('.info p')?.textContent || '';
+                const tags = this.querySelectorAll('.tags span');
+                let tagStr = '';
+                tags.forEach(t => tagStr += '#' + t.textContent + ' ');
+                const subItems = this.querySelectorAll('.sub-grid .sub-item img');
+                let imagesHTML = '';
+                if (subItems.length > 0) {
+                    subItems.forEach(img => {
+                        imagesHTML += `<img src="${img.src}" alt="子项目图片">`;
+                    });
+                } else {
+                    // 如果没有子图，尝试从轮播或主图获取
+                    const mainImg = this.querySelector('.image-wrap img') || this.querySelector('.carousel-slide img');
+                    if (mainImg) {
+                        imagesHTML += `<img src="${mainImg.src}" alt="项目图片">`;
+                    } else {
+                        imagesHTML =
+                        '<p style="color:var(--text-tertiary); grid-column:1/-1; text-align:center; padding:20px;">点击作品查看详情</p>';
+                    }
+                }
+                lbTitle.textContent = title;
+                lbSub.textContent = desc;
+                lbBody.textContent = '标签: ' + tagStr;
+                lbImages.innerHTML = imagesHTML;
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        lbClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>

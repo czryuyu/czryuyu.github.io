@@ -10,11 +10,11 @@
   };
   const chapters = [['overview','项目概览'],['pen','一代词典笔'],['e2','学习耳机'],['echo','国际教育定制版']];
   function visual(id, cls = '', caption = true) {
-    return `<figure class="xdf-figure ${cls}"><button type="button" class="xdf-image" data-image="${id}" aria-label="放大查看${names[id]}"><img src="${base + (id === 'echo-pack' ? 'echo-pack-display' : id)}.png" alt="${names[id]}" loading="${id === 'hero-cover' ? 'eager' : 'lazy'}" decoding="async"></button>${caption ? `<figcaption>${names[id]}</figcaption>` : ''}</figure>`;
+    return `<figure class="xdf-figure ${cls}"><button type="button" class="xdf-image" data-image="${id}" aria-label="放大查看${names[id]}"><img src="${window.PortfolioImage(base+(id==='echo-pack'?'echo-pack-display':id)+'.png')}" alt="${names[id]}" loading="${id === 'hero-cover' ? 'eager' : 'lazy'}" decoding="async"></button>${caption ? `<figcaption>${names[id]}</figcaption>` : ''}</figure>`;
   }
   const heading = (en, title, note = '') => `<div class="xdf-heading"><p class="xdf-label">${en}</p><h2 data-case-heading tabindex="-1">${title}</h2>${note ? `<p>${note}</p>` : ''}</div>`;
   function details(kind) {
-    return `<div class="xdf-detail-heading"><div><p class="xdf-label">E-COMMERCE DESIGN</p><h3>电商视觉</h3></div><span>左右滑动查看</span></div><div class="xdf-detail-grid" role="region" aria-label="${kind === 'pen' ? '词典笔' : '学习耳机'}电商详情页精选画面" tabindex="0">${[1,2,3,4,5].map(i => `<figure><img src="${base}${kind}-detail-${i}.jpg" alt="${kind === 'pen' ? '词典笔' : '学习耳机'}电商详情页连续画面 ${i}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
+    return `<div class="xdf-detail-heading"><div><p class="xdf-label">E-COMMERCE DESIGN</p><h3>电商视觉</h3></div><span>左右滑动查看</span></div><div class="xdf-detail-grid" role="region" aria-label="${kind === 'pen' ? '词典笔' : '学习耳机'}电商详情页精选画面" tabindex="0">${[1,2,3,4,5].map(i => `<figure><img src="${window.PortfolioImage(base+kind+'-detail-'+i+'.jpg')}" alt="${kind === 'pen' ? '词典笔' : '学习耳机'}电商详情页连续画面 ${i}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
   }
   function render() {
     return `<div class="case-share-status" role="status"></div>
@@ -30,7 +30,7 @@
     configure(projects, media, sectionIds) {
       projects['xdf-packaging'] = {title:'新东方 · 智能硬件包装与电商视觉设计',type:'包装视觉 · 电商设计',intro:'New Oriental — Packaging & E-commerce Design',scope:'包装设计 · 电商详情页设计',sections:chapters.map(x=>[x[1],''])};
       sectionIds['xdf-packaging'] = chapters.map(x=>x[0]);
-      media['xdf-packaging'] = Object.entries(names).map(([id,caption])=>({id,caption,src:base+(id === 'echo-pack' ? 'echo-pack-display' : id)+'.png'}));
+      media['xdf-packaging'] = Object.entries(names).map(([id,caption])=>({id,caption,src:window.PortfolioImage(base+(id === 'echo-pack' ? 'echo-pack-display' : id)+'.png')}));
     },
     mount(host) {
       host.innerHTML = render();

@@ -245,7 +245,7 @@ const projectSeries = [
     "id": "dictionary-architecture",
     "caption": "二代词典笔 · 学习任务与信息分层",
     "kind": "diagram",
-    "src": "assets/dictionary-architecture.png"
+    "src": "assets/dictionary-architecture.webp"
   },
   {
     "key": "dictionary-gen2",
@@ -253,7 +253,7 @@ const projectSeries = [
     "id": "dictionary-home",
     "caption": "二代词典笔 · 功能入口与内容分层",
     "kind": "diagram",
-    "src": "assets/dictionary-home.png"
+    "src": "assets/dictionary-home.webp"
   },
   {
     "key": "dictionary-gen2",
@@ -261,7 +261,7 @@ const projectSeries = [
     "id": "dictionary-controls",
     "caption": "触屏与 Home 键协同",
     "kind": "diagram",
-    "src": "assets/dictionary-controls.png"
+    "src": "assets/dictionary-controls.webp"
   },
   {
     "key": "dictionary-gen2",
@@ -269,7 +269,7 @@ const projectSeries = [
     "id": "dictionary-verification",
     "caption": "研发交付与实机验收",
     "kind": "diagram",
-    "src": "assets/dictionary-verification.png"
+    "src": "assets/dictionary-verification.webp"
   },
   {
     "key": "dictionary-gen2",
@@ -341,7 +341,7 @@ const projectSeries = [
     "id": "headphones-full",
     "caption": "学习耳机 · 产品与实体按键",
     "kind": "work",
-    "src": "assets/headphones-full.png"
+    "src": "assets/headphones-full.webp"
   },
   {
     "key": "headphones",
@@ -349,7 +349,7 @@ const projectSeries = [
     "id": "headphones-interaction",
     "caption": "无屏交互 · 操作与反馈",
     "kind": "diagram",
-    "src": "assets/headphones-interaction.png"
+    "src": "assets/headphones-interaction.webp"
   },
   {
     "key": "headphones",
@@ -357,7 +357,7 @@ const projectSeries = [
     "id": "headphones-mic-full",
     "caption": "学习耳机 · 麦克风与佩戴结构",
     "kind": "work",
-    "src": "assets/headphones-mic-full.png"
+    "src": "assets/headphones-mic-full.webp"
   },
   {
     "key": "headphones",
@@ -365,7 +365,7 @@ const projectSeries = [
     "id": "headphones-verification",
     "caption": "耳返体验与实机验证",
     "kind": "diagram",
-    "src": "assets/headphones-verification.png"
+    "src": "assets/headphones-verification.webp"
   },
   {
     "key": "headphones",
@@ -373,7 +373,7 @@ const projectSeries = [
     "id": "hardware-packaging",
     "caption": "零售与定制包装开发",
     "kind": "diagram",
-    "src": "assets/hardware-packaging.png"
+    "src": "assets/hardware-packaging.webp"
   },
   {
     "key": "ip",
@@ -381,7 +381,7 @@ const projectSeries = [
     "id": "ip-system",
     "caption": "小书人 IP · 角色与工作流程",
     "kind": "diagram",
-    "src": "assets/ip-system.png"
+    "src": "assets/ip-system.webp"
   },
   {
     "key": "ip",
@@ -389,7 +389,7 @@ const projectSeries = [
     "id": "ip-notebook-full",
     "caption": "小书人 IP · 笔记本与便签概念方案",
     "kind": "work",
-    "src": "assets/ip-notebook-full-web.jpg"
+    "src": "assets/ip-notebook-full-web.webp"
   },
   {
     "key": "ip",
@@ -397,7 +397,7 @@ const projectSeries = [
     "id": "ip-stationery-full",
     "caption": "小书人 IP · 徽章与配件概念方案",
     "kind": "work",
-    "src": "assets/ip-stationery-full-web.jpg"
+    "src": "assets/ip-stationery-full-web.webp"
   },
   {
     "key": "ip",
@@ -405,7 +405,7 @@ const projectSeries = [
     "id": "ip-stationery-full-2",
     "caption": "小书人 IP · 磁吸书签概念方案",
     "kind": "work",
-    "src": "assets/ip-stationery-full-2-web.jpg"
+    "src": "assets/ip-stationery-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -413,7 +413,7 @@ const projectSeries = [
     "id": "ip-bookmark-full",
     "caption": "小书人 IP · 阅读相框概念方案",
     "kind": "work",
-    "src": "assets/ip-bookmark-full-web.jpg"
+    "src": "assets/ip-bookmark-full-web.webp"
   },
   {
     "key": "ip",
@@ -421,7 +421,7 @@ const projectSeries = [
     "id": "ip-bookmark-full-2",
     "caption": "小书人 IP · 桌面笔筒概念方案",
     "kind": "work",
-    "src": "assets/ip-bookmark-full-2-web.jpg"
+    "src": "assets/ip-bookmark-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -429,7 +429,7 @@ const projectSeries = [
     "id": "ip-storage-full",
     "caption": "小书人 IP · 手提文件收纳概念方案",
     "kind": "work",
-    "src": "assets/ip-storage-full-web.jpg"
+    "src": "assets/ip-storage-full-web.webp"
   },
   {
     "key": "ip",
@@ -437,7 +437,7 @@ const projectSeries = [
     "id": "ip-folder-full",
     "caption": "小书人 IP · 笔袋与收纳包概念方案",
     "kind": "work",
-    "src": "assets/ip-folder-full-web.jpg"
+    "src": "assets/ip-folder-full-web.webp"
   },
   {
     "key": "ip",
@@ -445,7 +445,7 @@ const projectSeries = [
     "id": "ip-folder-full-2",
     "caption": "小书人 IP · 挂绳、卡套与配件概念方案",
     "kind": "work",
-    "src": "assets/ip-folder-full-2-web.jpg"
+    "src": "assets/ip-folder-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -453,7 +453,7 @@ const projectSeries = [
     "id": "ip-bag-full",
     "caption": "小书人 IP · 铅笔套装概念方案",
     "kind": "work",
-    "src": "assets/ip-bag-full-web.jpg"
+    "src": "assets/ip-bag-full-web.webp"
   },
   {
     "key": "ip",
@@ -461,7 +461,7 @@ const projectSeries = [
     "id": "ip-bag-full-2",
     "caption": "小书人 IP · 橡皮擦与卷笔刀概念方案",
     "kind": "work",
-    "src": "assets/ip-bag-full-2-web.jpg"
+    "src": "assets/ip-bag-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -469,7 +469,7 @@ const projectSeries = [
     "id": "ip-cup-full",
     "caption": "小书人 IP · 随行水杯概念方案",
     "kind": "work",
-    "src": "assets/ip-cup-full-web.jpg"
+    "src": "assets/ip-cup-full-web.webp"
   },
   {
     "key": "ip",
@@ -477,7 +477,7 @@ const projectSeries = [
     "id": "ip-cup-full-2",
     "caption": "小书人 IP · 运动摇摇杯概念方案",
     "kind": "work",
-    "src": "assets/ip-cup-full-2-web.jpg"
+    "src": "assets/ip-cup-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -485,7 +485,7 @@ const projectSeries = [
     "id": "ip-tote-full",
     "caption": "小书人 IP · 行李牌概念方案",
     "kind": "work",
-    "src": "assets/ip-tote-full-web.jpg"
+    "src": "assets/ip-tote-full-web.webp"
   },
   {
     "key": "ip",
@@ -493,7 +493,7 @@ const projectSeries = [
     "id": "ip-tote-full-2",
     "caption": "小书人 IP · 帆布手提袋概念方案",
     "kind": "work",
-    "src": "assets/ip-tote-full-2-web.jpg"
+    "src": "assets/ip-tote-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -501,7 +501,7 @@ const projectSeries = [
     "id": "ip-travel-full",
     "caption": "小书人 IP · 户外飞盘概念方案",
     "kind": "work",
-    "src": "assets/ip-travel-full-web.jpg"
+    "src": "assets/ip-travel-full-web.webp"
   },
   {
     "key": "ip",
@@ -517,7 +517,7 @@ const projectSeries = [
     "id": "ip-outdoor-full",
     "caption": "小书人 IP · 小书人毛绒玩偶概念方案",
     "kind": "work",
-    "src": "assets/ip-outdoor-full-web.jpg"
+    "src": "assets/ip-outdoor-full-web.webp"
   },
   {
     "key": "ip",
@@ -525,7 +525,7 @@ const projectSeries = [
     "id": "ip-outdoor-full-2",
     "caption": "小书人 IP · 花朵毛绒概念方案",
     "kind": "work",
-    "src": "assets/ip-outdoor-full-2-web.jpg"
+    "src": "assets/ip-outdoor-full-2-web.webp"
   },
   {
     "key": "ip",
@@ -533,7 +533,7 @@ const projectSeries = [
     "id": "ip-toy-full",
     "caption": "小书人 IP · 手工文具礼盒概念方案",
     "kind": "work",
-    "src": "assets/ip-toy-full-web.jpg"
+    "src": "assets/ip-toy-full-web.webp"
   },
   {
     "key": "ip",
@@ -549,7 +549,7 @@ const projectSeries = [
     "id": "ip-gift-full",
     "caption": "小书人 IP · 花朵主题帆布袋概念方案",
     "kind": "work",
-    "src": "assets/ip-gift-full-web.jpg"
+    "src": "assets/ip-gift-full-web.webp"
   },
   {
     "key": "ip",
@@ -573,7 +573,7 @@ const projectSeries = [
     "id": "commercial-packaging-full",
     "caption": "山西文创系列包装 · 完整场景效果图",
     "kind": "work",
-    "src": "assets/commercial-packaging-full-web.jpg"
+    "src": "assets/commercial-packaging-full-web.webp"
   },
   {
     "key": "commercial",
@@ -581,7 +581,7 @@ const projectSeries = [
     "id": "commercial-badges-full",
     "caption": "兵器徽章 · 城市主题",
     "kind": "work",
-    "src": "assets/commercial-badges-full-web.jpg"
+    "src": "assets/commercial-badges-full-web.webp"
   },
   {
     "key": "commercial",
@@ -589,7 +589,7 @@ const projectSeries = [
     "id": "commercial-badges-full-2",
     "caption": "兵器徽章 · 山林主题",
     "kind": "work",
-    "src": "assets/commercial-badges-full-2-web.jpg"
+    "src": "assets/commercial-badges-full-2-web.webp"
   },
   {
     "key": "commercial",
@@ -597,7 +597,7 @@ const projectSeries = [
     "id": "commercial-badges-full-3",
     "caption": "兵器徽章 · 沙漠主题",
     "kind": "work",
-    "src": "assets/commercial-badges-full-3-web.jpg"
+    "src": "assets/commercial-badges-full-3-web.webp"
   },
   {
     "key": "commercial",
@@ -605,7 +605,7 @@ const projectSeries = [
     "id": "commercial-badges-full-4",
     "caption": "兵器徽章 · 星空主题",
     "kind": "work",
-    "src": "assets/commercial-badges-full-4-web.jpg"
+    "src": "assets/commercial-badges-full-4-web.webp"
   },
   {
     "key": "commercial",
@@ -621,7 +621,7 @@ const projectSeries = [
     "id": "commercial-newyear-full",
     "caption": "全家福新年礼盒 · 产品构成",
     "kind": "work",
-    "src": "assets/commercial-newyear-full-web.jpg"
+    "src": "assets/commercial-newyear-full-web.webp"
   },
   {
     "key": "commercial",
@@ -629,7 +629,7 @@ const projectSeries = [
     "id": "commercial-newyear-full-2",
     "caption": "全家福新年礼盒 · 红包系列",
     "kind": "work",
-    "src": "assets/commercial-newyear-full-2-web.jpg"
+    "src": "assets/commercial-newyear-full-2-web.webp"
   },
   {
     "key": "commercial",
@@ -637,14 +637,14 @@ const projectSeries = [
     "id": "commercial-newyear-full-3",
     "caption": "全家福新年礼盒 · 月历",
     "kind": "work",
-    "src": "assets/commercial-newyear-full-3-web.jpg"
+    "src": "assets/commercial-newyear-full-3-web.webp"
   }
 ];
 const media = {
   "dictionary-gen1": [
     {
       "id": "product",
-      "src": "assets/dictionary-product.jpg",
+      "src": "assets/dictionary-product.webp",
       "caption": "一代词典笔与产品包装"
     },
     {
@@ -711,27 +711,27 @@ const media = {
   "dictionary-gen2": [
     {
       "id": "product",
-      "src": "assets/gen2-product-full.png",
+      "src": "assets/gen2-product-full.webp",
       "caption": "二代词典笔完整产品图"
     },
     {
       "id": "dictionary-architecture",
-      "src": "assets/dictionary-architecture.png",
+      "src": "assets/dictionary-architecture.webp",
       "caption": "二代词典笔 · 学习任务与信息分层"
     },
     {
       "id": "dictionary-home",
-      "src": "assets/dictionary-home.png",
+      "src": "assets/dictionary-home.webp",
       "caption": "二代词典笔 · 功能入口与内容分层"
     },
     {
       "id": "dictionary-controls",
-      "src": "assets/dictionary-controls.png",
+      "src": "assets/dictionary-controls.webp",
       "caption": "触屏与 Home 键协同"
     },
     {
       "id": "dictionary-verification",
-      "src": "assets/dictionary-verification.png",
+      "src": "assets/dictionary-verification.webp",
       "caption": "研发交付与实机验收"
     },
     {
@@ -783,11 +783,11 @@ const media = {
     ['white','hp-pack-white.png','零售款 · 白绿','白绿包装与耳机'],
     ['red','hp-pack-red.png','零售款 · 红色','红色包装与耳机'],
     ['green','hp-pack-green.png','定制款 · 绿色','绿色定制包装与耳机']
-  ].map(([id,file,title,alt])=>({id,src:'assets/'+file,file,title,alt,caption:title+' · '+alt})),
+  ].map(([id,file,title,alt])=>({id,src:window.PortfolioImage('assets/'+file),file,title,alt,caption:title+' · '+alt})),
   "eink": [
     {
       "id": "product",
-      "src": "assets/eink/cream-device-id.png",
+      "src": "assets/eink/cream-device-id.webp",
       "caption": "奶油白墨水屏学习设备 ID 示意"
     }
   ],
@@ -799,82 +799,82 @@ const media = {
     },
     {
       "id": "ip-system",
-      "src": "assets/ip-system.png",
+      "src": "assets/ip-system.webp",
       "caption": "小书人 IP · 角色与工作流程"
     },
     {
       "id": "ip-notebook-full",
-      "src": "assets/ip-notebook-full-web.jpg",
+      "src": "assets/ip-notebook-full-web.webp",
       "caption": "小书人 IP · 笔记本与便签概念方案"
     },
     {
       "id": "ip-stationery-full",
-      "src": "assets/ip-stationery-full-web.jpg",
+      "src": "assets/ip-stationery-full-web.webp",
       "caption": "小书人 IP · 徽章与配件概念方案"
     },
     {
       "id": "ip-stationery-full-2",
-      "src": "assets/ip-stationery-full-2-web.jpg",
+      "src": "assets/ip-stationery-full-2-web.webp",
       "caption": "小书人 IP · 磁吸书签概念方案"
     },
     {
       "id": "ip-bookmark-full",
-      "src": "assets/ip-bookmark-full-web.jpg",
+      "src": "assets/ip-bookmark-full-web.webp",
       "caption": "小书人 IP · 阅读相框概念方案"
     },
     {
       "id": "ip-bookmark-full-2",
-      "src": "assets/ip-bookmark-full-2-web.jpg",
+      "src": "assets/ip-bookmark-full-2-web.webp",
       "caption": "小书人 IP · 桌面笔筒概念方案"
     },
     {
       "id": "ip-storage-full",
-      "src": "assets/ip-storage-full-web.jpg",
+      "src": "assets/ip-storage-full-web.webp",
       "caption": "小书人 IP · 手提文件收纳概念方案"
     },
     {
       "id": "ip-folder-full",
-      "src": "assets/ip-folder-full-web.jpg",
+      "src": "assets/ip-folder-full-web.webp",
       "caption": "小书人 IP · 笔袋与收纳包概念方案"
     },
     {
       "id": "ip-folder-full-2",
-      "src": "assets/ip-folder-full-2-web.jpg",
+      "src": "assets/ip-folder-full-2-web.webp",
       "caption": "小书人 IP · 挂绳、卡套与配件概念方案"
     },
     {
       "id": "ip-bag-full",
-      "src": "assets/ip-bag-full-web.jpg",
+      "src": "assets/ip-bag-full-web.webp",
       "caption": "小书人 IP · 铅笔套装概念方案"
     },
     {
       "id": "ip-bag-full-2",
-      "src": "assets/ip-bag-full-2-web.jpg",
+      "src": "assets/ip-bag-full-2-web.webp",
       "caption": "小书人 IP · 橡皮擦与卷笔刀概念方案"
     },
     {
       "id": "ip-cup-full",
-      "src": "assets/ip-cup-full-web.jpg",
+      "src": "assets/ip-cup-full-web.webp",
       "caption": "小书人 IP · 随行水杯概念方案"
     },
     {
       "id": "ip-cup-full-2",
-      "src": "assets/ip-cup-full-2-web.jpg",
+      "src": "assets/ip-cup-full-2-web.webp",
       "caption": "小书人 IP · 运动摇摇杯概念方案"
     },
     {
       "id": "ip-tote-full",
-      "src": "assets/ip-tote-full-web.jpg",
+      "src": "assets/ip-tote-full-web.webp",
       "caption": "小书人 IP · 行李牌概念方案"
     },
     {
       "id": "ip-tote-full-2",
-      "src": "assets/ip-tote-full-2-web.jpg",
+      "src": "assets/ip-tote-full-2-web.webp",
       "caption": "小书人 IP · 帆布手提袋概念方案"
     },
     {
       "id": "ip-travel-full",
-      "src": "assets/ip-travel-full-web.jpg",
+      "src": "assets/ip-travel-full-web.webp",
       "caption": "小书人 IP · 户外飞盘概念方案"
     },
     {
@@ -884,17 +884,17 @@ const media = {
     },
     {
       "id": "ip-outdoor-full",
-      "src": "assets/ip-outdoor-full-web.jpg",
+      "src": "assets/ip-outdoor-full-web.webp",
       "caption": "小书人 IP · 小书人毛绒玩偶概念方案"
     },
     {
       "id": "ip-outdoor-full-2",
-      "src": "assets/ip-outdoor-full-2-web.jpg",
+      "src": "assets/ip-outdoor-full-2-web.webp",
       "caption": "小书人 IP · 花朵毛绒概念方案"
     },
     {
       "id": "ip-toy-full",
-      "src": "assets/ip-toy-full-web.jpg",
+      "src": "assets/ip-toy-full-web.webp",
       "caption": "小书人 IP · 手工文具礼盒概念方案"
     },
     {
@@ -904,7 +904,7 @@ const media = {
     },
     {
       "id": "ip-gift-full",
-      "src": "assets/ip-gift-full-web.jpg",
+      "src": "assets/ip-gift-full-web.webp",
       "caption": "小书人 IP · 花朵主题帆布袋概念方案"
     },
     {
@@ -926,27 +926,27 @@ const media = {
     },
     {
       "id": "commercial-packaging-full",
-      "src": "assets/commercial-packaging-full-web.jpg",
+      "src": "assets/commercial-packaging-full-web.webp",
       "caption": "山西文创系列包装 · 完整场景效果图"
     },
     {
       "id": "commercial-badges-full",
-      "src": "assets/commercial-badges-full-web.jpg",
+      "src": "assets/commercial-badges-full-web.webp",
       "caption": "兵器徽章 · 城市主题"
     },
     {
       "id": "commercial-badges-full-2",
-      "src": "assets/commercial-badges-full-2-web.jpg",
+      "src": "assets/commercial-badges-full-2-web.webp",
       "caption": "兵器徽章 · 山林主题"
     },
     {
       "id": "commercial-badges-full-3",
-      "src": "assets/commercial-badges-full-3-web.jpg",
+      "src": "assets/commercial-badges-full-3-web.webp",
       "caption": "兵器徽章 · 沙漠主题"
     },
     {
       "id": "commercial-badges-full-4",
-      "src": "assets/commercial-badges-full-4-web.jpg",
+      "src": "assets/commercial-badges-full-4-web.webp",
       "caption": "兵器徽章 · 星空主题"
     },
     {
@@ -956,17 +956,17 @@ const media = {
     },
     {
       "id": "commercial-newyear-full",
-      "src": "assets/commercial-newyear-full-web.jpg",
+      "src": "assets/commercial-newyear-full-web.webp",
       "caption": "全家福新年礼盒 · 产品构成"
     },
     {
       "id": "commercial-newyear-full-2",
-      "src": "assets/commercial-newyear-full-2-web.jpg",
+      "src": "assets/commercial-newyear-full-2-web.webp",
       "caption": "全家福新年礼盒 · 红包系列"
     },
     {
       "id": "commercial-newyear-full-3",
-      "src": "assets/commercial-newyear-full-3-web.jpg",
+      "src": "assets/commercial-newyear-full-3-web.webp",
       "caption": "全家福新年礼盒 · 月历"
     }
   ]
@@ -1029,8 +1029,8 @@ projects.commercial = {
 };
 sectionIds.commercial = ['background', 'seasons', 'handles'];
 const giftMedia = [
-  { id: 'product', src: 'assets/red-gift-set.png', caption: '红色文创礼盒 · 徽章、书签与笔记本套装' },
-  { id: 'red-gift-detail', src: 'assets/red-gift-detail.png', caption: '红色文创礼盒 · 包装与产品组合' }
+  { id: 'product', src: 'assets/red-gift-set.webp', caption: '红色文创礼盒 · 徽章、书签与笔记本套装' },
+  { id: 'red-gift-detail', src: 'assets/red-gift-detail.webp', caption: '红色文创礼盒 · 包装与产品组合' }
 ];
 for (let i = projectSeries.length - 1; i >= 0; i--) {
   if (projectSeries[i].key === 'commercial' && projectSeries[i].chapter === 'gifts') projectSeries.splice(i, 1);
@@ -1100,20 +1100,20 @@ Object.assign(media, {
   custom: [],
   wudang: [
     { id: 'kv', src: 'assets/wudang/kv-web.jpg', caption: '武当山主 KV 插画' },
-    { id: 'bookmark', src: 'assets/wudang/bookmark-1.png', caption: '金殿镂空金属书签' },
-    { id: 'bookmark-detail', src: 'assets/wudang/bookmark-3.png', caption: '金殿镂空金属书签 · 细节' },
-    { id: 'ruler', src: 'assets/wudang/ruler-1.jpg', caption: '镂空金属尺与书签' },
-    { id: 'ruler-detail', src: 'assets/wudang/ruler-3.jpg', caption: '镂空金属尺 · 细节' },
-    { id: 'mousepad', src: 'assets/wudang/mousepad-3.png', caption: '鼠标垫' },
-    { id: 'mousepad-related', src: 'assets/wudang/mousepad-1.png', caption: '相关周边' },
-    { id: 'scarf', src: 'assets/wudang/scarf-1.png', caption: '真丝丝巾 · 场景' },
-    { id: 'scarf-detail', src: 'assets/wudang/scarf-4.png', caption: '真丝丝巾 · 细节' },
-    { id: 'holder', src: 'assets/wudang/incense-1.jpg', caption: '香文化系列 · 产品组合' },
-    { id: 'incense', src: 'assets/wudang/incense-4.jpg', caption: '熏香产品展示' }
+    { id: 'bookmark', src: 'assets/wudang/bookmark-1.webp', caption: '金殿镂空金属书签' },
+    { id: 'bookmark-detail', src: 'assets/wudang/bookmark-3.webp', caption: '金殿镂空金属书签 · 细节' },
+    { id: 'ruler', src: 'assets/wudang/ruler-1.webp', caption: '镂空金属尺与书签' },
+    { id: 'ruler-detail', src: 'assets/wudang/ruler-3.webp', caption: '镂空金属尺 · 细节' },
+    { id: 'mousepad', src: 'assets/wudang/mousepad-3.webp', caption: '鼠标垫' },
+    { id: 'mousepad-related', src: 'assets/wudang/mousepad-1.webp', caption: '相关周边' },
+    { id: 'scarf', src: 'assets/wudang/scarf-1.webp', caption: '真丝丝巾 · 场景' },
+    { id: 'scarf-detail', src: 'assets/wudang/scarf-4.webp', caption: '真丝丝巾 · 细节' },
+    { id: 'holder', src: 'assets/wudang/incense-1.webp', caption: '香文化系列 · 产品组合' },
+    { id: 'incense', src: 'assets/wudang/incense-4.webp', caption: '熏香产品展示' }
   ],
   'xdf-packaging': [
-    { id: 'product', src: 'assets/hardware-packaging.png', caption: '新东方智能硬件 · 包装展示' },
-    { id: 'hardware-packaging', src: 'assets/hardware-packaging.png', caption: '智能硬件零售与定制包装' }
+    { id: 'product', src: 'assets/hardware-packaging.webp', caption: '新东方智能硬件 · 包装展示' },
+    { id: 'hardware-packaging', src: 'assets/hardware-packaging.webp', caption: '智能硬件零售与定制包装' }
   ],
   'gift-packaging': giftMedia
 });
@@ -1123,7 +1123,7 @@ projectSeries.push(
 );
 projects.hebei={title:'河北地图系列',type:'地域文化 · 地图插画',intro:'以插画漫游燕赵大地',scope:'地图插画系列展示',sections:[['系列总览',''],['城市地图',''],['人物元素','']]};
 sectionIds.hebei=['overview','cities','characters'];
-media.hebei=[{"id":"hb-shijiazhuang","src":"assets/hebei/shijiazhuang.png","caption":"石家庄微游地图 · 完整图稿"},{"id":"hb-langfang","src":"assets/hebei/langfang.png","caption":"廊坊微游地图 · 完整图稿"},{"id":"hb-hengshui","src":"assets/hebei/hengshui.png","caption":"衡水微游地图 · 完整图稿"},{"id":"hb-baoding","src":"assets/hebei/baoding.png","caption":"保定微游地图 · 完整图稿"},{"id":"hb-handan","src":"assets/hebei/handan.png","caption":"邯郸微游地图 · 完整图稿"},{"id":"hb-dingzhou","src":"assets/hebei/dingzhou.png","caption":"定州微游地图 · 完整图稿"},{"id":"hb-tangshan","src":"assets/hebei/tangshan.png","caption":"唐山微游地图 · 完整图稿"},{"id":"hb-chengde","src":"assets/hebei/chengde.png","caption":"承德微游地图 · 完整图稿"},{"id":"hb-qinhuangdao","src":"assets/hebei/qinhuangdao.png","caption":"秦皇岛微游地图 · 完整图稿"},{"id":"hb-cangzhou","src":"assets/hebei/cangzhou.png","caption":"沧州微游地图 · 完整图稿"},{"id":"hb-xingtai","src":"assets/hebei/xingtai.png","caption":"邢台微游地图 · 完整图稿"},{"id":"hb-xinji","src":"assets/hebei/xinji.png","caption":"辛集微游地图 · 完整图稿"},{"id":"hb-zhangjiakou","src":"assets/hebei/zhangjiakou.png","caption":"张家口微游地图 · 完整图稿"},{"id":"hb-characters","src":"assets/hebei/characters.png","caption":"骑行、漫步与运动 · 人物插画元素"}];
+media.hebei=[{"id":"hb-shijiazhuang","src":"assets/hebei/shijiazhuang.webp","caption":"石家庄微游地图 · 完整图稿"},{"id":"hb-langfang","src":"assets/hebei/langfang.webp","caption":"廊坊微游地图 · 完整图稿"},{"id":"hb-hengshui","src":"assets/hebei/hengshui.webp","caption":"衡水微游地图 · 完整图稿"},{"id":"hb-baoding","src":"assets/hebei/baoding.webp","caption":"保定微游地图 · 完整图稿"},{"id":"hb-handan","src":"assets/hebei/handan.webp","caption":"邯郸微游地图 · 完整图稿"},{"id":"hb-dingzhou","src":"assets/hebei/dingzhou.webp","caption":"定州微游地图 · 完整图稿"},{"id":"hb-tangshan","src":"assets/hebei/tangshan.webp","caption":"唐山微游地图 · 完整图稿"},{"id":"hb-chengde","src":"assets/hebei/chengde.webp","caption":"承德微游地图 · 完整图稿"},{"id":"hb-qinhuangdao","src":"assets/hebei/qinhuangdao.webp","caption":"秦皇岛微游地图 · 完整图稿"},{"id":"hb-cangzhou","src":"assets/hebei/cangzhou.webp","caption":"沧州微游地图 · 完整图稿"},{"id":"hb-xingtai","src":"assets/hebei/xingtai.webp","caption":"邢台微游地图 · 完整图稿"},{"id":"hb-xinji","src":"assets/hebei/xinji.webp","caption":"辛集微游地图 · 完整图稿"},{"id":"hb-zhangjiakou","src":"assets/hebei/zhangjiakou.webp","caption":"张家口微游地图 · 完整图稿"},{"id":"hb-characters","src":"assets/hebei/characters.webp","caption":"骑行、漫步与运动 · 人物插画元素"}];
 const projectOrder = Object.keys(projects);
 const pageId = document.body.dataset.page || 'home';
 const listingTitle = document.title;
@@ -1164,7 +1164,7 @@ let gesture = null;
 
 const assetDimensions = window.PORTFOLIO_ASSET_DIMENSIONS || {};
 function imageButton(item, className = '') {
-  if (item.src === 'assets/red-gift-set.png' || item.src === 'assets/red-gift-detail.png') {
+  if (item.src === 'assets/red-gift-set.webp' || item.src === 'assets/red-gift-detail.webp') {
     return '<span class="gift-image-frame"><img src="' + item.src + '" alt="' + item.caption + '" width="3780" height="2126" loading="lazy" draggable="false"></span>';
   }
   const size = assetDimensions[item.src.split('/').pop()] || [1000, 619];

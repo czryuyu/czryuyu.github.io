@@ -31,7 +31,7 @@
    <div class="rev-atlas-heading"><h2 data-case-heading tabindex="-1">界面总览</h2><p>滚动页面，或拖动界面，探索更多设计。</p></div>
    <div class="rev-atlas-scroll-track">
     <div class="rev-atlas-stage" role="region" aria-label="二代词典笔原始界面展示">
-     ${rows.map((row,i)=>`<div class="rev-atlas-row" data-atlas-row="${i}" tabindex="0" role="group" aria-label="界面墙第${i+1}排，可横向拖动或使用方向键浏览"><div class="rev-atlas-strip">${row.map(([file,title])=>`<div class="rev-atlas-tile"><img src="assets/${file}.png" alt="${title}" width="640" height="172" loading="eager" decoding="async" draggable="false" data-atlas-screen></div>`).join('')}</div></div>`).join('')}
+     ${rows.map((row,i)=>`<div class="rev-atlas-row" data-atlas-row="${i}" tabindex="0" role="group" aria-label="界面墙第${i+1}排，可横向拖动或使用方向键浏览"><div class="rev-atlas-strip">${row.map(([file,title])=>`<div class="rev-atlas-tile"><img src="${window.PortfolioImage('assets/'+file+'.png')}" alt="${title}" width="640" height="172" loading="lazy" decoding="async" draggable="false" data-atlas-screen></div>`).join('')}</div></div>`).join('')}
     </div>
    </div>`;
  }

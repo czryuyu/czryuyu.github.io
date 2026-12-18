@@ -74,7 +74,7 @@
   track.innerHTML = data.works.map(work => `<article class="gallery-card${work.src ? ' has-image' : ''}" data-work="${work.id}" style="--slot-ratio:${work.ratio}">
     <button class="gallery-card-button" type="button" aria-label="${work.empty ? '查看待补充占位' : `查看${work.title}`}">
       <span class="gallery-card-title">${work.title}</span>
-      <span class="work-slot" role="img" aria-label="${work.alt}">${work.src ? `<img src="${work.src}" alt="" loading="lazy" draggable="false">` : `<span class="slot-tag">${work.tag}</span><span class="slot-frame" aria-hidden="true"></span><span class="slot-purpose">${work.purpose}</span><span class="slot-note">图片占位 · 后续替换</span>`}<span class="card-open-label" aria-hidden="true">${work.empty ? '待补充' : '查看案例'}</span></span>
+      <span class="work-slot" role="img" aria-label="${work.alt}">${work.src ? `<img src="${work.src}" alt="" loading="lazy" decoding="async" fetchpriority="low" draggable="false">` : `<span class="slot-tag">${work.tag}</span><span class="slot-frame" aria-hidden="true"></span><span class="slot-purpose">${work.purpose}</span><span class="slot-note">图片占位 · 后续替换</span>`}<span class="card-open-label" aria-hidden="true">${work.empty ? '待补充' : '查看案例'}</span></span>
       <span class="gallery-card-meta">${work.subtitle}</span>
     </button>
   </article>`).join('');
@@ -102,6 +102,11 @@
         card.style.opacity = '';
         card.style.pointerEvents = '';
         return;
+      }
+      const cover = card.querySelector('.work-slot img');
+      if (cover && (active || position === (index + 1) % works.length)) {
+        cover.fetchPriority = active ? 'auto' : 'low';
+        cover.loading = 'eager';
       }
       const offset = position - index + fraction;
       const distance = Math.abs(offset);

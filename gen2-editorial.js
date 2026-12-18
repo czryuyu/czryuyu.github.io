@@ -4,7 +4,7 @@
   ['g2-source-scan','查词翻译 / 扫描与键盘入口'],['g2-source-plan','背单词 / 学习计划'],['g2-source-player','听力宝 / 播放'],['gen2-assistant-original','语音助手 / 首页'],['g2-source-keyboard','查词翻译 / 键盘输入'],['gen2-control-original','系统 / 控制中心'],
   ['g2-source-nav','查词翻译 / 两级导航'],['g2-source-player-settings','听力宝 / 侧滑设置'],['gen2-learning','背单词 / 单词学习'],['gen2-reading','听力宝 / 逐句跟读'],['gen2-score','听力宝 / 评分反馈'],['g2-source-international','国际教育 / 学习入口']
  ];
- const img=(file,alt)=>`<img src="assets/${file}.png" alt="${alt}" draggable="false">`;
+ const img=(file,alt)=>`<img src="${window.PortfolioImage('assets/'+file+'.png')}" alt="${alt}" draggable="false">`;
  function mount(host,signal){
   const q=s=>host.querySelector(s),qa=s=>[...host.querySelectorAll(s)];
   const on=(el,type,fn,opts={})=>el?.addEventListener(type,fn,{...opts,signal});

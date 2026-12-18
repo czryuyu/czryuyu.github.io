@@ -20,12 +20,13 @@
   else panel.innerHTML='<a href="https://chen-zhenru-design-portfolio.adroitraven16.chatgpt.site/?project=dictionary-gen2&amp;edit-media=1#gen2-media-manager">更新图片与动图</a>';
   host.querySelector('.rev-elements').append(panel);
   const q=s=>panel.querySelector(s),status=text=>{if(q('[data-media-status]'))q('[data-media-status]').textContent=text;};
-  function url(item,still=false){const extension={'image/png':'png','image/gif':'gif','image/jpeg':'jpg','image/webp':'webp'}[item.type];return 'assets/gen2-live/'+encodeURIComponent(item.key)+'-'+item.version+(still?'-still.png':'.'+extension);}
+  function url(item,still=false){const extension={'image/png':'png','image/gif':'gif','image/jpeg':'jpg','image/webp':'webp'}[item.type];return window.PortfolioImage('assets/gen2-live/'+encodeURIComponent(item.key)+'-'+item.version+(still?'-still.png':'.'+extension));}
   function apply(img){const record=info.get(img),item=record&&uploads.get(record.key);img.toggleAttribute('data-media-uploaded',Boolean(item));img.toggleAttribute('data-media-trim',Boolean(item&&['ai-assistant','ai-speaking'].includes(record.key)));if(!item)return;const paused=img.closest('.case-section')?.dataset.mediaPaused==='true';const still=reduced.matches||document.hidden||visible.get(img)===false||record.still||paused;const src=url(item,still);if(img.getAttribute('src')!==src){lastApplied.set(img,src);img.src=src;}}
   const io=new IntersectionObserver(entries=>{for(const e of entries){visible.set(e.target,e.isIntersecting);apply(e.target);}},{threshold:0});
   function register(img){if(img.closest('.g2-media-manager,.rev-book-shelf'))return;const src=img.getAttribute('src')||'';if(src===lastApplied.get(img))return;const match=src.match(/(?:^|\/)assets\/([^/?]+)\.(png|gif|jpg|jpeg|webp|svg)(?:\?|$)/i);if(!match)return;
    const explicit=img.dataset.g2MediaSlot,mood=img.dataset.revMood,mascot=img.dataset.revMascot,key=explicit||(mood?'mood-'+mood:mascot?'mascot-'+mascot:match[1]);
-   const record={key,src,still:Boolean((mood||mascot)&&match[2]!=='gif')};info.set(img,record);
+   const liveAnimation=mascot?'assets/rev-mascot-'+mascot+'.gif':mood?'assets/rev-mood-v2-'+mood+'.gif':'';
+   const record={key,src,still:Boolean(liveAnimation&&src!==liveAnimation&&src!==window.PortfolioImage(liveAnimation))};info.set(img,record);
    if(!catalog.has(key)&&!slots.some(slot=>slot.legacy.includes(match[1]))){catalog.set(key,{key,src,label:img.alt.replace(/原始(动效|界面| UI|设计)/g,'')||'案例图片'});if(editing){const option=document.createElement('option');option.value=key;option.textContent=catalog.get(key).label;q('[data-media-other]').append(option);if(catalog.size===1)showPreview();}}
    if(!seen.has(img)){seen.add(img);io.observe(img);}apply(img);updateControls();
   }

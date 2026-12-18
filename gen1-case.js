@@ -66,7 +66,7 @@ window.Gen1Case = (() => {
 
 
   function hero() {
-    return '<figure class="g1-product"><img src="assets/dictionary-product.jpg" width="649" height="601" alt="一代词典笔及新东方商务印书馆包装" fetchpriority="high"></figure>';
+    return '<figure class="g1-product"><img src="assets/dictionary-product.webp" width="649" height="601" alt="一代词典笔及新东方商务印书馆包装" fetchpriority="high"></figure>';
   }
 
   function earlySections() {
@@ -96,7 +96,7 @@ window.Gen1Case = (() => {
         </div>
         <div class="g1-mode-stage">
           <div class="g1-device-shell">
-            <div class="g1-pen-portrait"><img src="assets/gen1-device-transparent.png" alt="" loading="lazy" draggable="false"></div>
+            <div class="g1-pen-portrait"><img src="assets/gen1-device-transparent.webp" alt="" loading="lazy" draggable="false"></div>
             <div class="g1-device-viewport" role="region" aria-label="词典笔屏幕，自动横向浏览">
               <div class="g1-device-strip" data-mode="0"><img id="g1-device-screen" src="assets/${modes[0].src}" width="${modes[0].width}" height="536" alt="${modes[0].alt}" loading="lazy" draggable="false"><img id="g1-device-contrast" src="assets/${modes[0].src}" alt="" aria-hidden="true" loading="lazy" draggable="false"></div>
             </div>
@@ -248,7 +248,7 @@ window.Gen1Case = (() => {
     modeIndex = index;
     const mode = modes[index];
     const screen = root.querySelector('#g1-device-screen');
-    screen.src = 'assets/' + mode.src;
+    screen.src = window.PortfolioImage('assets/' + mode.src);
     screen.width = mode.width;
     screen.alt = mode.alt;
     screen.dataset.g1Asset = mode.src;
@@ -348,7 +348,7 @@ window.Gen1Case = (() => {
       const [name, asset] = taskPaths[task][step];
       root.querySelectorAll('[data-g1-path^="' + task + ':"]').forEach((item, i) => item.setAttribute('aria-pressed', String(i === step)));
       const image = root.querySelector('#g1-path-' + task);
-      image.src = 'assets/gen1-source-' + asset + '.png';
+      image.src = window.PortfolioImage('assets/gen1-source-' + asset + '.png');
       image.alt = name;
       image.dataset.g1Asset = 'gen1-source-' + asset + '.png';
       image.dataset.originalSrc = image.src;

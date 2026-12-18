@@ -1,6 +1,6 @@
 (function(root){
  'use strict';
- const img=(f,a)=>`<img src="assets/${f}.png" alt="${a}" draggable="false">`;
+ const img=(f,a)=>`<img src="${window.PortfolioImage('assets/'+f+'.png')}" alt="${a}" draggable="false">`;
  const ui=(f,a,extra='')=>`<div class="g2-ui ms-ui ${extra}">${img(f,a)}</div>`;
  const results=[['g2-source-oxford','英文单词'],['g2-result-chinese','中文字词'],['g2-result-poem','古诗文'],['g2-result-phrase','英文短语']];
  const study=[['gen2-desktop-books','选择资源'],['g2-source-plan','制定学习计划'],['g2-learn-start','开始单词新学'],['g2-learn-phrase','单词与短语'],['gen2-learning','判断掌握程度'],['gen2-test','学习测试']];

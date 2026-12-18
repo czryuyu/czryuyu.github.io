@@ -40,7 +40,7 @@
   }
   const actionButton = (label, action, extra = '') => `<button type="button" data-pen-action="${action}" ${extra}>${label}</button>`;
   const placeholder = (title, copy) => `<div class="pen-placeholder"><span>界面占位 · 交互示意</span><strong>${title}</strong><p>${copy}</p></div>`;
-  const screenImage = (file, alt, long = false) => `<div class="pen-screen-image${long ? ' is-long' : ''}"><img src="assets/${file}.png" alt="${alt}" draggable="false"></div>`;
+  const screenImage = (file, alt, long = false) => `<div class="pen-screen-image${long ? ' is-long' : ''}"><img src="${window.PortfolioImage('assets/'+file+'.png')}" alt="${alt}" draggable="false"></div>`;
   const meta = {
     desktop: ['四屏桌面', '在屏幕中部向上拖动切换下一屏，向下拖动返回上一屏。顶部下拉打开控制中心。'],
     scan: ['扫描查词', '拖过下方英文，模拟笔尖扫过文字。扫描与键盘是两个独立入口。'],

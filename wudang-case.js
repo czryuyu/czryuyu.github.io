@@ -7,7 +7,7 @@ window.WudangCase = (() => {
     scarf: ['scarf-1.png', 800, 800], 'scarf-detail': ['scarf-4.png', 800, 800],
     holder: ['incense-1.jpg', 790, 1372], incense: ['incense-4.jpg', 790, 2375]
   };
-  const image = (id, title, wide = false) => { const [file, width, height] = sources[id]; return `<figure class="wudang-product${wide ? ' is-wide' : ''}" data-wudang-image="${id}"><div class="wudang-image-frame"><img src="assets/wudang/${file}" alt="${title}" loading="lazy" decoding="async" width="${width}" height="${height}"></div><figcaption><span>${title}</span></figcaption></figure>`; };
+  const image = (id, title, wide = false) => { const [file, width, height] = sources[id]; return `<figure class="wudang-product${wide ? ' is-wide' : ''}" data-wudang-image="${id}"><div class="wudang-image-frame"><img src="${window.PortfolioImage('assets/wudang/'+file)}" alt="${title}" loading="lazy" decoding="async" width="${width}" height="${height}"></div><figcaption><span>${title}</span></figcaption></figure>`; };
   const duties = [
     ['产品规划', '制定产品方案，确定品类与产品方向。'],
     ['设计策略', '确定设计方向与风格，输出产品方案。'],

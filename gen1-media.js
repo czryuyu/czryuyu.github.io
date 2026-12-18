@@ -55,7 +55,7 @@ window.Gen1Media = (() => {
       const preview = card.querySelector('[data-g1-preview]');
       if (preview.dataset.src !== src) {
         const media = document.createElement(video ? 'video' : 'img');
-        media.src = src;
+        media.src = window.PortfolioImage(src);
         if (video) { media.controls = true; media.playsInline = true; media.preload = 'metadata'; }
         else { media.alt = item.title; media.loading = 'lazy'; }
         preview.replaceChildren(media);
@@ -99,7 +99,7 @@ window.Gen1Media = (() => {
   function display(key, src, isVideo) {
     for (const slot of root.querySelectorAll('[data-g1-media="' + key + '"]')) {
       const media = document.createElement(isVideo ? 'video' : 'img');
-      media.src = src;
+      media.src = window.PortfolioImage(src);
       if (isVideo) {
         media.controls = true;
         media.playsInline = true;
@@ -113,7 +113,7 @@ window.Gen1Media = (() => {
     root.querySelectorAll('img[data-g1-asset]').forEach(image => {
       const asset = image.dataset.g1Asset;
       const replacement = urls.get('image:' + asset) || publishedImages[asset];
-      image.src = replacement || image.dataset.originalSrc;
+      image.src = window.PortfolioImage(replacement || image.dataset.originalSrc);
       if (image.id === 'g1-device-screen') root.querySelector('#g1-device-contrast').hidden = Boolean(replacement);
       const frame = image.closest('.g1-ui-frame');
       const hotspots = frame?.querySelector('[id^="g1-hotspots-"]');

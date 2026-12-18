@@ -4,7 +4,7 @@
   const screens = ['功能首页', '词书商店', '听力商店', '国际教育'];
   const files = ['home-clean', 'books', 'listening', 'international'];
   const functions = ['查词翻译', '背单词', '听力宝', '古诗文', '语法精讲', '听写', '语音助手', '口语陪练', '语音翻译', '生词本', '作文批改', '设置'];
-  const img = (file, alt, cls = '') => `<img class="${cls}" src="assets/${file}.png" alt="${alt}" draggable="false">`;
+  const img = (file, alt, cls = '') => `<img class="${cls}" src="${window.PortfolioImage('assets/'+file+'.png')}" alt="${alt}" draggable="false">`;
   // Structural sketches are native vectors, separate from the final device UI.
   function wireframe(type='list') {
     const rect=(x,y,w,h,cls='wf-block',r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${cls}"/>`;

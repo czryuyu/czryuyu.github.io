@@ -1,6 +1,6 @@
 window.ShanxiCase = (() => {
   const base = 'assets/shanxi/';
-  const image = (name, alt, eager = false) => `<img src="${base}${name}.png" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">`;
+  const image = (name, alt, eager = false) => `<img src="${window.PortfolioImage(base+name+'.png')}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">`;
   const seasons = [
     ['xuankong', '悬空寺', '樱花', '春日的轻盈，衬托悬空楼阁的层叠轮廓。'],
     ['yingxian', '应县木塔', '春日桃花', '以绿色与桃花，展开木塔的春日景象。'],

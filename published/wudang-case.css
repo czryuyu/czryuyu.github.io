@@ -1,0 +1,76 @@
+/* Wudang case follows the portfolio case layout and navigation. */
+#case-page .wudang-opening { width: var(--case-wide); margin: auto; padding: clamp(42px, 7vw, 100px) 0 clamp(48px, 7vw, 92px); display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(32px, 5vw, 90px); }
+#case-page .wudang-intro { width: auto; padding: 0; margin: 0; }
+#case-page .wudang-intro h1 { margin: 20px 0 18px; font-size: clamp(46px, 5.3vw, 82px); }
+#case-page .wudang-intro .eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--purple); }
+.wudang-en { color: var(--muted); font-size: 15px; line-height: 1.6; }
+#case-page .wudang-intro .wudang-lead { margin-top: clamp(22px, 3vw, 42px); max-width: 490px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.9; color: var(--ink); }
+.wudang-jump { margin-top: 32px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--purple); background: none; color: var(--purple); font-size: 15px; }
+.wudang-jump span { margin-left: 12px; }
+.wudang-hero { position: relative; overflow: hidden; border-radius: 16px; background: #f4f4f3; aspect-ratio: 1.25; }
+.wudang-hero img { position: absolute; top: 50%; left: 50%; width: auto; max-width: none; height: 135%; transform: translate(-53%, -50%); }
+.wudang-hero > span { position: absolute; left: 24px; bottom: 22px; color: #77777c; font-size: 12px; }
+.wudang-summary { width: var(--case-wide); margin: auto; border-block: 1px solid var(--line); display: grid; grid-template-columns: .8fr 1.2fr 1.2fr; gap: 35px; padding: 25px 0; }
+.wudang-summary div { display: grid; gap: 8px; align-content: start; }
+.wudang-summary span { color: var(--muted); font-size: 13px; }
+.wudang-summary strong { font-size: 16px; font-weight: 500; line-height: 1.6; }
+.wudang-duties { display: grid; gap: 18px; }
+.wudang-duty-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wudang-duty-list button { min-height: 72px; padding: 16px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f7f7f8; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.wudang-duty-list button[aria-pressed="true"] { color: var(--purple); border-color: var(--purple); background: #faf7ff; }
+.wudang-duty-list button:hover { border-color: var(--purple); }
+.wudang-duty-detail { margin: 0; padding: 17px 20px; border-radius: 12px; background: #f7f7f8; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.wudang-visual, .wudang-products, .wudang-duties { margin-block-start: var(--case-media-gap); }
+.wudang-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; align-items: start; }
+.wudang-product { margin: 0; min-width: 0; }
+.wudang-product.is-wide { grid-column: 1 / -1; }
+.wudang-image-frame { position: relative; display: block; width: 100%; aspect-ratio: var(--product-ratio, 1); padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #f4f4f3; cursor: default; }
+.wudang-product img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--product-position, center); transform: scale(var(--image-base-scale, 1)); transition: transform .45s cubic-bezier(.2,.65,.3,1); }
+.wudang-product[data-wudang-image="ruler"] { --product-ratio: 8 / 9; --product-position: 50% 66%; }
+.wudang-product[data-wudang-image="mousepad-related"] { --product-position: 50% 64%; }
+.wudang-product[data-wudang-image="scarf"], .wudang-product[data-wudang-image="scarf-detail"] { --product-ratio: 1.05; }
+.wudang-product[data-wudang-image="holder"] { --product-ratio: 1; --product-position: 50% 78%; }
+.wudang-product[data-wudang-image="holder"] { --image-base-scale: 1.06; }
+.wudang-product[data-wudang-image="incense"] { --product-ratio: 1; --product-position: 50% 25%; }
+.wudang-product[data-wudang-image="incense"] img { inset: auto; top: -66.1765%; left: -8.0882%; width: 116.1765%; height: auto; max-width: none; }
+.wudang-product figcaption { display: flex; justify-content: space-between; gap: 15px; margin-top: 12px; font-size: 15px; }
+.wudang-product figcaption small { color: var(--muted); white-space: nowrap; }
+.wudang-visual-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 240px); align-items: center; gap: clamp(24px, 3vw, 38px); }
+.wudang-visual-layout .wudang-product { min-width: 0; }
+.wudang-visual-layout .wudang-image-frame { aspect-ratio: 1800 / 1022; }
+.wudang-visual-layout .wudang-product img { object-fit: contain; }
+.wudang-visual-aside { display: grid; gap: 36px; }
+.wudang-visual-point { border-top: 1px solid var(--line); padding-top: 16px; }
+.wudang-visual-point > span { display: block; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.wudang-visual-point h3 { margin: 12px 0 8px; font-size: 17px; line-height: 1.4; font-weight: 600; }
+.wudang-visual-point p { color: var(--ink); font-size: 15px; line-height: 1.8; }
+.wudang-colors { display: grid; gap: 12px; margin: 16px 0 14px; }
+.wudang-colors > div { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.wudang-colors i { display: block; width: 34px; height: 34px; flex: none; border-radius: 6px; border: 1px solid #0000000d; }
+.wudang-color-teal { background: #218390; }
+.wudang-color-orange { background: #d37d4c; }
+.wudang-visual-point small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 680px) {
+  #case-page .wudang-opening { grid-template-columns: 1fr; gap: 30px; padding-top: 28px; }
+  .wudang-hero { aspect-ratio: 1.3; }
+  #case-page .wudang-intro h1 { font-size: 48px; }
+  .wudang-summary { grid-template-columns: 1fr; gap: 20px; }
+  .wudang-summary div { grid-template-columns: 85px 1fr; }
+  .wudang-duties, .wudang-products, .wudang-visual-layout { grid-template-columns: 1fr; }
+  .wudang-duty-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wudang-duty-list button { min-height: 60px; }
+  .wudang-visual-aside { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .wudang-product.is-wide { grid-column: auto; }
+}
+@media (max-width: 440px) { .wudang-visual-aside { grid-template-columns: 1fr; gap: 22px; } }
+.wudang-hero img { transition: transform .6s cubic-bezier(.2,.65,.3,1); }
+.wudang-duty-list button { transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+.wudang-duty-detail.is-changing { animation: wudang-detail-in .24s ease-out; }
+@keyframes wudang-detail-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wudang-image-frame:hover img { transform: scale(calc(var(--image-base-scale, 1) * 1.025)); }
+  .wudang-hero:hover img { transform: translate(-53%, -50%) scale(1.02); }
+  .wudang-duty-list button:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .wudang-product img, .wudang-hero img, .wudang-duty-list button { transition: none; } .wudang-duty-detail.is-changing { animation: none; } }

@@ -1,0 +1,1912 @@
+[
+  {
+    "src": "assets/commercial-badges-full-2-web.jpg",
+    "dst": "assets/commercial-badges-full-2-web.webp",
+    "old": 229639,
+    "new": 143532,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1200,
+    "height": 1800
+  },
+  {
+    "src": "assets/commercial-badges-full-3-web.jpg",
+    "dst": "assets/commercial-badges-full-3-web.webp",
+    "old": 434305,
+    "new": 288916,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1800,
+    "height": 1800
+  },
+  {
+    "src": "assets/commercial-badges-full-4-web.jpg",
+    "dst": "assets/commercial-badges-full-4-web.webp",
+    "old": 443445,
+    "new": 302868,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1800,
+    "height": 1695
+  },
+  {
+    "src": "assets/commercial-badges-full-web.jpg",
+    "dst": "assets/commercial-badges-full-web.webp",
+    "old": 436679,
+    "new": 287162,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1800,
+    "height": 1495
+  },
+  {
+    "src": "assets/commercial-gifts.png",
+    "dst": "assets/commercial-gifts.webp",
+    "old": 408284,
+    "new": 73942,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/commercial-newyear-full-2-web.jpg",
+    "dst": "assets/commercial-newyear-full-2-web.webp",
+    "old": 197124,
+    "new": 153760,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1064,
+    "height": 653
+  },
+  {
+    "src": "assets/commercial-newyear-full-3-web.jpg",
+    "dst": "assets/commercial-newyear-full-3-web.webp",
+    "old": 105043,
+    "new": 71904,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1064,
+    "height": 653
+  },
+  {
+    "src": "assets/commercial-newyear-full-web.jpg",
+    "dst": "assets/commercial-newyear-full-web.webp",
+    "old": 132578,
+    "new": 94228,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1064,
+    "height": 653
+  },
+  {
+    "src": "assets/commercial-overview.png",
+    "dst": "assets/commercial-overview.webp",
+    "old": 1010175,
+    "new": 96138,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 618
+  },
+  {
+    "src": "assets/commercial-packaging-full-web.jpg",
+    "dst": "assets/commercial-packaging-full-web.webp",
+    "old": 426285,
+    "new": 309404,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1800,
+    "height": 1350
+  },
+  {
+    "src": "assets/commercial-packaging.png",
+    "dst": "assets/commercial-packaging.webp",
+    "old": 1115547,
+    "new": 129990,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 618
+  },
+  {
+    "src": "assets/custom/admin-assets.png",
+    "dst": "assets/custom/admin-assets.webp",
+    "old": 502487,
+    "new": 249430,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1590,
+    "height": 350
+  },
+  {
+    "src": "assets/custom/confirmation.png",
+    "dst": "assets/custom/confirmation.webp",
+    "old": 205129,
+    "new": 124056,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 1290
+  },
+  {
+    "src": "assets/custom/editor-focus.png",
+    "dst": "assets/custom/editor-focus.webp",
+    "old": 1449777,
+    "new": 691076,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1110,
+    "height": 1110
+  },
+  {
+    "src": "assets/custom/editor.png",
+    "dst": "assets/custom/editor.webp",
+    "old": 1607779,
+    "new": 774716,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/custom/home-phone.png",
+    "dst": "assets/custom/home-phone.webp",
+    "old": 357883,
+    "new": 240406,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/custom/home.png",
+    "dst": "assets/custom/home.webp",
+    "old": 287662,
+    "new": 198292,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2040
+  },
+  {
+    "src": "assets/custom/orders.png",
+    "dst": "assets/custom/orders.webp",
+    "old": 112872,
+    "new": 68122,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 750
+  },
+  {
+    "src": "assets/custom/processing-phone.png",
+    "dst": "assets/custom/processing-phone.webp",
+    "old": 1283780,
+    "new": 697268,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/custom/processing.png",
+    "dst": "assets/custom/processing.webp",
+    "old": 1247487,
+    "new": 674992,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2240
+  },
+  {
+    "src": "assets/custom/sample-acrylic-charm.png",
+    "dst": "assets/custom/sample-acrylic-charm.webp",
+    "old": 1999684,
+    "new": 1370260,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/custom/sample-round-blue.png",
+    "dst": "assets/custom/sample-round-blue.webp",
+    "old": 2180237,
+    "new": 1582406,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "src": "assets/custom/sample-round-red.png",
+    "dst": "assets/custom/sample-round-red.webp",
+    "old": 2520814,
+    "new": 1849288,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "src": "assets/custom/sample-zipper-bag.png",
+    "dst": "assets/custom/sample-zipper-bag.webp",
+    "old": 2414787,
+    "new": 1689180,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/custom/theme-phone.png",
+    "dst": "assets/custom/theme-phone.webp",
+    "old": 426372,
+    "new": 228906,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/custom/theme.png",
+    "dst": "assets/custom/theme.webp",
+    "old": 391851,
+    "new": 210584,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2240
+  },
+  {
+    "src": "assets/custom/upload-phone.png",
+    "dst": "assets/custom/upload-phone.webp",
+    "old": 224475,
+    "new": 132342,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/custom/upload.png",
+    "dst": "assets/custom/upload.webp",
+    "old": 189993,
+    "new": 112318,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2240
+  },
+  {
+    "src": "assets/custom-platform-cover-updated.png",
+    "dst": "assets/custom-platform-cover-updated.webp",
+    "old": 1137910,
+    "new": 89340,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/dictionary-architecture.png",
+    "dst": "assets/dictionary-architecture.webp",
+    "old": 138281,
+    "new": 46042,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/dictionary-controls.png",
+    "dst": "assets/dictionary-controls.webp",
+    "old": 122543,
+    "new": 54398,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/dictionary-gen1-cover-updated.png",
+    "dst": "assets/dictionary-gen1-cover-updated.webp",
+    "old": 1585547,
+    "new": 1028266,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1447,
+    "height": 1087
+  },
+  {
+    "src": "assets/dictionary-gen2-cover-updated.png",
+    "dst": "assets/dictionary-gen2-cover-updated.webp",
+    "old": 1655807,
+    "new": 1098398,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/dictionary-home.png",
+    "dst": "assets/dictionary-home.webp",
+    "old": 224987,
+    "new": 56046,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/dictionary-iteration.png",
+    "dst": "assets/dictionary-iteration.webp",
+    "old": 254076,
+    "new": 62204,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/dictionary-lookup.png",
+    "dst": "assets/dictionary-lookup.webp",
+    "old": 259749,
+    "new": 67606,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/dictionary-product.jpg",
+    "dst": "assets/dictionary-product.webp",
+    "old": 276802,
+    "new": 37716,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 649,
+    "height": 601
+  },
+  {
+    "src": "assets/dictionary-verification.png",
+    "dst": "assets/dictionary-verification.webp",
+    "old": 206395,
+    "new": 48696,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/eink/cream-device-id.png",
+    "dst": "assets/eink/cream-device-id.webp",
+    "old": 1078104,
+    "new": 584990,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/eink/device-sketch-white.png",
+    "dst": "assets/eink/device-sketch-white.webp",
+    "old": 747318,
+    "new": 279648,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1227,
+    "height": 1281
+  },
+  {
+    "src": "assets/eink/device-sketch.png",
+    "dst": "assets/eink/device-sketch.webp",
+    "old": 224886,
+    "new": 136086,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 628,
+    "height": 655
+  },
+  {
+    "src": "assets/eink-cover-updated.png",
+    "dst": "assets/eink-cover-updated.webp",
+    "old": 1476185,
+    "new": 57978,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/g2-source-home.png",
+    "dst": "assets/g2-source-home.webp",
+    "old": 120592,
+    "new": 38356,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2310,
+    "height": 172
+  },
+  {
+    "src": "assets/g2-source-listening.png",
+    "dst": "assets/g2-source-listening.webp",
+    "old": 177873,
+    "new": 88260,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2841,
+    "height": 172
+  },
+  {
+    "src": "assets/g2-source-oxford.png",
+    "dst": "assets/g2-source-oxford.webp",
+    "old": 118062,
+    "new": 80030,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 640,
+    "height": 1138
+  },
+  {
+    "src": "assets/gen1-architecture.png",
+    "dst": "assets/gen1-architecture.webp",
+    "old": 258580,
+    "new": 181734,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/gen1-device-transparent.png",
+    "dst": "assets/gen1-device-transparent.webp",
+    "old": 1396801,
+    "new": 423702,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2731,
+    "height": 4096
+  },
+  {
+    "src": "assets/gen1-hero-product.jpg",
+    "dst": "assets/gen1-hero-product.webp",
+    "old": 108221,
+    "new": 74244,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 397,
+    "height": 399
+  },
+  {
+    "src": "assets/gen1-home-listening-hd.png",
+    "dst": "assets/gen1-home-listening-hd.webp",
+    "old": 589533,
+    "new": 303816,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 3084,
+    "height": 536
+  },
+  {
+    "src": "assets/gen1-home-tools-hd.png",
+    "dst": "assets/gen1-home-tools-hd.webp",
+    "old": 482359,
+    "new": 194732,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2486,
+    "height": 536
+  },
+  {
+    "src": "assets/gen1-home-words-hd.png",
+    "dst": "assets/gen1-home-words-hd.webp",
+    "old": 896438,
+    "new": 448090,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2978,
+    "height": 536
+  },
+  {
+    "src": "assets/gen1-source-store.png",
+    "dst": "assets/gen1-source-store.webp",
+    "old": 126579,
+    "new": 80816,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 800,
+    "height": 268
+  },
+  {
+    "src": "assets/gen2-assistant-original.png",
+    "dst": "assets/gen2-assistant-original.webp",
+    "old": 177264,
+    "new": 113186,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1400,
+    "height": 376
+  },
+  {
+    "src": "assets/gen2-live/ai-assistant-b813fb25-3330-425a-9fba-3722bd245ac3-still.png",
+    "dst": "assets/gen2-live/ai-assistant-b813fb25-3330-425a-9fba-3722bd245ac3-still.webp",
+    "old": 154762,
+    "new": 40402,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1496,
+    "height": 400
+  },
+  {
+    "src": "assets/gen2-product-full.png",
+    "dst": "assets/gen2-product-full.webp",
+    "old": 489992,
+    "new": 298324,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "src": "assets/gen2-product-overview.png",
+    "dst": "assets/gen2-product-overview.webp",
+    "old": 452195,
+    "new": 293940,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 770,
+    "height": 827
+  },
+  {
+    "src": "assets/hardware-packaging.png",
+    "dst": "assets/hardware-packaging.webp",
+    "old": 381382,
+    "new": 51418,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/headphones-cover-updated.png",
+    "dst": "assets/headphones-cover-updated.webp",
+    "old": 1700695,
+    "new": 65616,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/headphones-full.png",
+    "dst": "assets/headphones-full.webp",
+    "old": 8268705,
+    "new": 337736,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 4096,
+    "height": 2875
+  },
+  {
+    "src": "assets/headphones-interaction.png",
+    "dst": "assets/headphones-interaction.webp",
+    "old": 363795,
+    "new": 43914,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 618
+  },
+  {
+    "src": "assets/headphones-mic-full.png",
+    "dst": "assets/headphones-mic-full.webp",
+    "old": 2893801,
+    "new": 167898,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 4096,
+    "height": 2875
+  },
+  {
+    "src": "assets/headphones-product.png",
+    "dst": "assets/headphones-product.webp",
+    "old": 162739,
+    "new": 26194,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 543,
+    "height": 467
+  },
+  {
+    "src": "assets/headphones-verification.png",
+    "dst": "assets/headphones-verification.webp",
+    "old": 122596,
+    "new": 44738,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 618
+  },
+  {
+    "src": "assets/hebei/baoding.png",
+    "dst": "assets/hebei/baoding.webp",
+    "old": 626004,
+    "new": 120612,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/cangzhou.png",
+    "dst": "assets/hebei/cangzhou.webp",
+    "old": 645166,
+    "new": 121382,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1615,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/characters.png",
+    "dst": "assets/hebei/characters.webp",
+    "old": 1098666,
+    "new": 200724,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 3544,
+    "height": 1772
+  },
+  {
+    "src": "assets/hebei/chengde.png",
+    "dst": "assets/hebei/chengde.webp",
+    "old": 695644,
+    "new": 127110,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1615,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/cover.jpg",
+    "dst": "assets/hebei/cover.webp",
+    "old": 260737,
+    "new": 166282,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "src": "assets/hebei/dingzhou.png",
+    "dst": "assets/hebei/dingzhou.webp",
+    "old": 604530,
+    "new": 109690,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1615,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/handan.png",
+    "dst": "assets/hebei/handan.webp",
+    "old": 609895,
+    "new": 110232,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/header-travel-v2.png",
+    "dst": "assets/hebei/header-travel-v2.webp",
+    "old": 1323312,
+    "new": 308500,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/hebei/hengshui.png",
+    "dst": "assets/hebei/hengshui.webp",
+    "old": 644611,
+    "new": 117522,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/langfang.png",
+    "dst": "assets/hebei/langfang.webp",
+    "old": 667422,
+    "new": 127986,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/qinhuangdao.png",
+    "dst": "assets/hebei/qinhuangdao.webp",
+    "old": 640345,
+    "new": 126442,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/shijiazhuang.png",
+    "dst": "assets/hebei/shijiazhuang.webp",
+    "old": 785928,
+    "new": 152806,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1615,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/tangshan.png",
+    "dst": "assets/hebei/tangshan.webp",
+    "old": 793765,
+    "new": 152696,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/xingtai.png",
+    "dst": "assets/hebei/xingtai.webp",
+    "old": 686963,
+    "new": 126808,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1615,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/xinji.png",
+    "dst": "assets/hebei/xinji.webp",
+    "old": 678882,
+    "new": 128054,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei/zhangjiakou.png",
+    "dst": "assets/hebei/zhangjiakou.webp",
+    "old": 730121,
+    "new": 140236,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 1735
+  },
+  {
+    "src": "assets/hebei-cover-updated.png",
+    "dst": "assets/hebei-cover-updated.webp",
+    "old": 1737889,
+    "new": 157750,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1446,
+    "height": 1087
+  },
+  {
+    "src": "assets/home-hero-portrait.jpg",
+    "dst": "assets/home-hero-portrait.webp",
+    "old": 155273,
+    "new": 85834,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 922,
+    "height": 1152
+  },
+  {
+    "src": "assets/home-portrait.jpg",
+    "dst": "assets/home-portrait.webp",
+    "old": 157110,
+    "new": 127804,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 720,
+    "height": 960
+  },
+  {
+    "src": "assets/hp-app-account.jpg",
+    "dst": "assets/hp-app-account.webp",
+    "old": 188185,
+    "new": 48306,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/hp-app-home.jpg",
+    "dst": "assets/hp-app-home.webp",
+    "old": 620486,
+    "new": 120756,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/hp-app-learning.jpg",
+    "dst": "assets/hp-app-learning.webp",
+    "old": 538909,
+    "new": 149902,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/hp-app-listening.jpg",
+    "dst": "assets/hp-app-listening.webp",
+    "old": 454007,
+    "new": 92034,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1220,
+    "height": 2656
+  },
+  {
+    "src": "assets/hp-pack-green.png",
+    "dst": "assets/hp-pack-green.webp",
+    "old": 680886,
+    "new": 38892,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1165,
+    "height": 770
+  },
+  {
+    "src": "assets/hp-pack-red.png",
+    "dst": "assets/hp-pack-red.webp",
+    "old": 421341,
+    "new": 26332,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1160,
+    "height": 770
+  },
+  {
+    "src": "assets/hp-pack-white.png",
+    "dst": "assets/hp-pack-white.webp",
+    "old": 307282,
+    "new": 21652,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1030,
+    "height": 770
+  },
+  {
+    "src": "assets/ip-bag-full-2-web.jpg",
+    "dst": "assets/ip-bag-full-2-web.webp",
+    "old": 279485,
+    "new": 182726,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-bag-full-web.jpg",
+    "dst": "assets/ip-bag-full-web.webp",
+    "old": 268418,
+    "new": 182408,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-bookmark-full-2-web.jpg",
+    "dst": "assets/ip-bookmark-full-2-web.webp",
+    "old": 220448,
+    "new": 150400,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-bookmark-full-web.jpg",
+    "dst": "assets/ip-bookmark-full-web.webp",
+    "old": 299209,
+    "new": 223558,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-bookmark.png",
+    "dst": "assets/ip-bookmark.webp",
+    "old": 107148,
+    "new": 18584,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 278,
+    "height": 180
+  },
+  {
+    "src": "assets/ip-cup-full-2-web.jpg",
+    "dst": "assets/ip-cup-full-2-web.webp",
+    "old": 166118,
+    "new": 103678,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-cup-full-web.jpg",
+    "dst": "assets/ip-cup-full-web.webp",
+    "old": 207594,
+    "new": 147494,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-folder-full-2-web.jpg",
+    "dst": "assets/ip-folder-full-2-web.webp",
+    "old": 345268,
+    "new": 273546,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-folder-full-web.jpg",
+    "dst": "assets/ip-folder-full-web.webp",
+    "old": 269255,
+    "new": 200290,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1122,
+    "height": 1402
+  },
+  {
+    "src": "assets/ip-garden-cover-4x3-v2.png",
+    "dst": "assets/ip-garden-cover-4x3-v2.webp",
+    "old": 2210640,
+    "new": 250600,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/ip-garden-cover-v1.png",
+    "dst": "assets/ip-garden-cover-v1.webp",
+    "old": 2121419,
+    "new": 208618,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "src": "assets/ip-gift-full-web.jpg",
+    "dst": "assets/ip-gift-full-web.webp",
+    "old": 280212,
+    "new": 217976,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "src": "assets/ip-lifestyle.png",
+    "dst": "assets/ip-lifestyle.webp",
+    "old": 780816,
+    "new": 123322,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/ip-notebook-full-web.jpg",
+    "dst": "assets/ip-notebook-full-web.webp",
+    "old": 317153,
+    "new": 246324,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-outdoor-full-2-web.jpg",
+    "dst": "assets/ip-outdoor-full-2-web.webp",
+    "old": 222223,
+    "new": 164186,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-outdoor-full-web.jpg",
+    "dst": "assets/ip-outdoor-full-web.webp",
+    "old": 280152,
+    "new": 218292,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1122,
+    "height": 1402
+  },
+  {
+    "src": "assets/ip-stationery-full-2-web.jpg",
+    "dst": "assets/ip-stationery-full-2-web.webp",
+    "old": 360384,
+    "new": 272166,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-stationery-full-web.jpg",
+    "dst": "assets/ip-stationery-full-web.webp",
+    "old": 393111,
+    "new": 308940,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-storage-full-web.jpg",
+    "dst": "assets/ip-storage-full-web.webp",
+    "old": 213288,
+    "new": 142732,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/ip-study.png",
+    "dst": "assets/ip-study.webp",
+    "old": 701812,
+    "new": 104234,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/ip-system.png",
+    "dst": "assets/ip-system.webp",
+    "old": 245421,
+    "new": 45068,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 619
+  },
+  {
+    "src": "assets/ip-tote-full-2-web.jpg",
+    "dst": "assets/ip-tote-full-2-web.webp",
+    "old": 278208,
+    "new": 206078,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1149,
+    "height": 1369
+  },
+  {
+    "src": "assets/ip-tote-full-web.jpg",
+    "dst": "assets/ip-tote-full-web.webp",
+    "old": 281738,
+    "new": 205424,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-toy-full-web.jpg",
+    "dst": "assets/ip-toy-full-web.webp",
+    "old": 381838,
+    "new": 291902,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/ip-travel-full-web.jpg",
+    "dst": "assets/ip-travel-full-web.webp",
+    "old": 392266,
+    "new": 315316,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "src": "assets/packaging-scene.png",
+    "dst": "assets/packaging-scene.webp",
+    "old": 1104565,
+    "new": 118272,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1000,
+    "height": 618
+  },
+  {
+    "src": "assets/portrait-full-web.jpg",
+    "dst": "assets/portrait-full-web.webp",
+    "old": 330765,
+    "new": 271134,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1011,
+    "height": 1800
+  },
+  {
+    "src": "assets/red-gift-detail.png",
+    "dst": "assets/red-gift-detail.webp",
+    "old": 3253005,
+    "new": 2556884,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 3780,
+    "height": 2126
+  },
+  {
+    "src": "assets/red-gift-set.png",
+    "dst": "assets/red-gift-set.webp",
+    "old": 2878237,
+    "new": 2325280,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 3780,
+    "height": 2126
+  },
+  {
+    "src": "assets/rev-cover-wall.png",
+    "dst": "assets/rev-cover-wall.webp",
+    "old": 658745,
+    "new": 364514,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1614,
+    "height": 829
+  },
+  {
+    "src": "assets/rev-home-product.png",
+    "dst": "assets/rev-home-product.webp",
+    "old": 152842,
+    "new": 103460,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 191,
+    "height": 878
+  },
+  {
+    "src": "assets/rev-oxford.png",
+    "dst": "assets/rev-oxford.webp",
+    "old": 118638,
+    "new": 48560,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 640,
+    "height": 1138
+  },
+  {
+    "src": "assets/rev-poem-original-1.jpg",
+    "dst": "assets/rev-poem-original-1.webp",
+    "old": 181956,
+    "new": 138714,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1527,
+    "height": 954
+  },
+  {
+    "src": "assets/shanxi/handle-scene.png",
+    "dst": "assets/shanxi/handle-scene.webp",
+    "old": 4977722,
+    "new": 308328,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1800,
+    "height": 1350
+  },
+  {
+    "src": "assets/shanxi/jinci.png",
+    "dst": "assets/shanxi/jinci.webp",
+    "old": 820989,
+    "new": 124328,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 700
+  },
+  {
+    "src": "assets/shanxi/merchant.png",
+    "dst": "assets/shanxi/merchant.webp",
+    "old": 942447,
+    "new": 137590,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 921
+  },
+  {
+    "src": "assets/shanxi/noodles.png",
+    "dst": "assets/shanxi/noodles.webp",
+    "old": 1172617,
+    "new": 214410,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 1073
+  },
+  {
+    "src": "assets/shanxi/pingyao.png",
+    "dst": "assets/shanxi/pingyao.webp",
+    "old": 807948,
+    "new": 134096,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 700
+  },
+  {
+    "src": "assets/shanxi/saltlake.png",
+    "dst": "assets/shanxi/saltlake.webp",
+    "old": 1132377,
+    "new": 133488,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 958
+  },
+  {
+    "src": "assets/shanxi/season-scene.png",
+    "dst": "assets/shanxi/season-scene.webp",
+    "old": 4387935,
+    "new": 206712,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1800,
+    "height": 1350
+  },
+  {
+    "src": "assets/shanxi/winter.png",
+    "dst": "assets/shanxi/winter.webp",
+    "old": 956761,
+    "new": 113098,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 938
+  },
+  {
+    "src": "assets/shanxi/xuankong.png",
+    "dst": "assets/shanxi/xuankong.webp",
+    "old": 807424,
+    "new": 139118,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 704
+  },
+  {
+    "src": "assets/shanxi/yingxian.png",
+    "dst": "assets/shanxi/yingxian.webp",
+    "old": 766452,
+    "new": 131810,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 700,
+    "height": 730
+  },
+  {
+    "src": "assets/shanxi-packaging-cover-updated.png",
+    "dst": "assets/shanxi-packaging-cover-updated.webp",
+    "old": 741959,
+    "new": 82348,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 760,
+    "height": 505
+  },
+  {
+    "src": "assets/wudang/bookmark-1.png",
+    "dst": "assets/wudang/bookmark-1.webp",
+    "old": 1373797,
+    "new": 161184,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 800,
+    "height": 800
+  },
+  {
+    "src": "assets/wudang/bookmark-3.png",
+    "dst": "assets/wudang/bookmark-3.webp",
+    "old": 569709,
+    "new": 61634,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 800,
+    "height": 800
+  },
+  {
+    "src": "assets/wudang/cover-board.png",
+    "dst": "assets/wudang/cover-board.webp",
+    "old": 296425,
+    "new": 47876,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1667,
+    "height": 1031
+  },
+  {
+    "src": "assets/wudang/incense-1.jpg",
+    "dst": "assets/wudang/incense-1.webp",
+    "old": 248712,
+    "new": 130912,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 790,
+    "height": 1372
+  },
+  {
+    "src": "assets/wudang/incense-4.jpg",
+    "dst": "assets/wudang/incense-4.webp",
+    "old": 387621,
+    "new": 216630,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 790,
+    "height": 2375
+  },
+  {
+    "src": "assets/wudang/mousepad-1.png",
+    "dst": "assets/wudang/mousepad-1.webp",
+    "old": 452327,
+    "new": 55252,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 436,
+    "height": 648
+  },
+  {
+    "src": "assets/wudang/mousepad-3.png",
+    "dst": "assets/wudang/mousepad-3.webp",
+    "old": 303310,
+    "new": 43528,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 425,
+    "height": 425
+  },
+  {
+    "src": "assets/wudang/ruler-1.jpg",
+    "dst": "assets/wudang/ruler-1.webp",
+    "old": 661046,
+    "new": 179714,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 790,
+    "height": 1330
+  },
+  {
+    "src": "assets/wudang/ruler-3.jpg",
+    "dst": "assets/wudang/ruler-3.webp",
+    "old": 376903,
+    "new": 79594,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 800,
+    "height": 800
+  },
+  {
+    "src": "assets/wudang/scarf-1.png",
+    "dst": "assets/wudang/scarf-1.webp",
+    "old": 1303538,
+    "new": 118136,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 800,
+    "height": 800
+  },
+  {
+    "src": "assets/wudang/scarf-4.png",
+    "dst": "assets/wudang/scarf-4.webp",
+    "old": 908207,
+    "new": 80816,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 800,
+    "height": 800
+  },
+  {
+    "src": "assets/wudang-cover-updated.png",
+    "dst": "assets/wudang-cover-updated.webp",
+    "old": 2159295,
+    "new": 214814,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1452,
+    "height": 1083
+  },
+  {
+    "src": "assets/xdf/e2-detail-1.jpg",
+    "dst": "assets/xdf/e2-detail-1.webp",
+    "old": 618955,
+    "new": 304044,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1600,
+    "height": 4950
+  },
+  {
+    "src": "assets/xdf/e2-detail-2.jpg",
+    "dst": "assets/xdf/e2-detail-2.webp",
+    "old": 1611626,
+    "new": 932372,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1600,
+    "height": 4600
+  },
+  {
+    "src": "assets/xdf/e2-detail-3.jpg",
+    "dst": "assets/xdf/e2-detail-3.webp",
+    "old": 665368,
+    "new": 311730,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1600,
+    "height": 5350
+  },
+  {
+    "src": "assets/xdf/e2-detail-4.jpg",
+    "dst": "assets/xdf/e2-detail-4.webp",
+    "old": 527755,
+    "new": 232462,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1600,
+    "height": 5100
+  },
+  {
+    "src": "assets/xdf/e2-detail-5.jpg",
+    "dst": "assets/xdf/e2-detail-5.webp",
+    "old": 476942,
+    "new": 221764,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1600,
+    "height": 3512
+  },
+  {
+    "src": "assets/xdf/echo-pack-display.png",
+    "dst": "assets/xdf/echo-pack-display.webp",
+    "old": 4376843,
+    "new": 122426,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2013,
+    "height": 1938
+  },
+  {
+    "src": "assets/xdf/echo-pack.png",
+    "dst": "assets/xdf/echo-pack.webp",
+    "old": 4558978,
+    "new": 128284,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2013,
+    "height": 2048
+  },
+  {
+    "src": "assets/xdf/echo.png",
+    "dst": "assets/xdf/echo.webp",
+    "old": 118466,
+    "new": 22660,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 411,
+    "height": 364
+  },
+  {
+    "src": "assets/xdf/grey-front.png",
+    "dst": "assets/xdf/grey-front.webp",
+    "old": 132998,
+    "new": 24852,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 499,
+    "height": 528
+  },
+  {
+    "src": "assets/xdf/grey-pack.png",
+    "dst": "assets/xdf/grey-pack.webp",
+    "old": 200283,
+    "new": 14240,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 627,
+    "height": 359
+  },
+  {
+    "src": "assets/xdf/grey-side.png",
+    "dst": "assets/xdf/grey-side.webp",
+    "old": 208783,
+    "new": 33162,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 643,
+    "height": 552
+  },
+  {
+    "src": "assets/xdf/hero-cover.png",
+    "dst": "assets/xdf/hero-cover.webp",
+    "old": 435950,
+    "new": 56590,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1440,
+    "height": 1080
+  },
+  {
+    "src": "assets/xdf/mint-front.png",
+    "dst": "assets/xdf/mint-front.webp",
+    "old": 313180,
+    "new": 52808,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 814,
+    "height": 851
+  },
+  {
+    "src": "assets/xdf/mint-pack.png",
+    "dst": "assets/xdf/mint-pack.webp",
+    "old": 1840505,
+    "new": 72798,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 2048,
+    "height": 1132
+  },
+  {
+    "src": "assets/xdf/mint-side.png",
+    "dst": "assets/xdf/mint-side.webp",
+    "old": 293266,
+    "new": 47224,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 703,
+    "height": 750
+  },
+  {
+    "src": "assets/xdf/pen-detail-1.jpg",
+    "dst": "assets/xdf/pen-detail-1.webp",
+    "old": 1421608,
+    "new": 770598,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1317,
+    "height": 7650
+  },
+  {
+    "src": "assets/xdf/pen-detail-2.jpg",
+    "dst": "assets/xdf/pen-detail-2.webp",
+    "old": 734382,
+    "new": 363648,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1317,
+    "height": 4900
+  },
+  {
+    "src": "assets/xdf/pen-detail-3.jpg",
+    "dst": "assets/xdf/pen-detail-3.webp",
+    "old": 1409993,
+    "new": 785818,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1317,
+    "height": 6450
+  },
+  {
+    "src": "assets/xdf/pen-detail-4.jpg",
+    "dst": "assets/xdf/pen-detail-4.webp",
+    "old": 1760407,
+    "new": 1054622,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1317,
+    "height": 6750
+  },
+  {
+    "src": "assets/xdf/pen-detail-5.jpg",
+    "dst": "assets/xdf/pen-detail-5.webp",
+    "old": 1297411,
+    "new": 696870,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1317,
+    "height": 7018
+  },
+  {
+    "src": "assets/xdf/pen-pack.png",
+    "dst": "assets/xdf/pen-pack.webp",
+    "old": 296306,
+    "new": 43126,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 645,
+    "height": 582
+  },
+  {
+    "src": "assets/xdf-packaging-cover.png",
+    "dst": "assets/xdf-packaging-cover.webp",
+    "old": 2353575,
+    "new": 302106,
+    "frames": 1,
+    "output_frames": 1,
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "src": "assets/gen2-live/ai-assistant-b813fb25-3330-425a-9fba-3722bd245ac3.gif",
+    "dst": "assets/gen2-live/ai-assistant-b813fb25-3330-425a-9fba-3722bd245ac3.webp",
+    "old": 12052048,
+    "new": 2977562,
+    "frames": 169,
+    "output_frames": 167,
+    "width": 1496,
+    "height": 400
+  },
+  {
+    "src": "assets/rev-mascot-2.gif",
+    "dst": "assets/rev-mascot-2.webp",
+    "old": 4416637,
+    "new": 1210496,
+    "frames": 173,
+    "output_frames": 164,
+    "width": 834,
+    "height": 834
+  },
+  {
+    "src": "assets/gen2-live/ai-speaking-2b20d06b-84f9-4d3f-9e8c-08b5f4be5cf3.gif",
+    "dst": "assets/gen2-live/ai-speaking-2b20d06b-84f9-4d3f-9e8c-08b5f4be5cf3.webp",
+    "old": 4363960,
+    "new": 1499204,
+    "frames": 318,
+    "output_frames": 163,
+    "width": 795,
+    "height": 211
+  },
+  {
+    "src": "assets/gen2-live/ai-writing-d01ffe47-4762-48b8-9574-69268e5fa3b3.gif",
+    "dst": "assets/gen2-live/ai-writing-d01ffe47-4762-48b8-9574-69268e5fa3b3.webp",
+    "old": 3244792,
+    "new": 948802,
+    "frames": 270,
+    "output_frames": 68,
+    "width": 791,
+    "height": 209
+  },
+  {
+    "src": "assets/rev-mascot-1.gif",
+    "dst": "assets/rev-mascot-1.webp",
+    "old": 2001730,
+    "new": 857428,
+    "frames": 82,
+    "output_frames": 82,
+    "width": 600,
+    "height": 600
+  },
+  {
+    "src": "assets/gen1-replacements/resource-selection.gif",
+    "dst": "assets/gen1-replacements/resource-selection.webp",
+    "old": 1752479,
+    "new": 201894,
+    "frames": 152,
+    "output_frames": 26,
+    "width": 990,
+    "height": 323
+  },
+  {
+    "src": "assets/gen2-live/listening-content-8877c4f5-9bc4-4e9f-9780-0b6b9e63422b.gif",
+    "dst": "assets/gen2-live/listening-content-8877c4f5-9bc4-4e9f-9780-0b6b9e63422b.webp",
+    "old": 1473261,
+    "new": 912034,
+    "frames": 151,
+    "output_frames": 39,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/gen2-live/listening-playback-4f3b2812-ef68-465d-9be2-a8305e9444c7.gif",
+    "dst": "assets/gen2-live/listening-playback-4f3b2812-ef68-465d-9be2-a8305e9444c7.webp",
+    "old": 912506,
+    "new": 634086,
+    "frames": 151,
+    "output_frames": 51,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/rev-mascot-3.gif",
+    "dst": "assets/rev-mascot-3.webp",
+    "old": 884914,
+    "new": 485120,
+    "frames": 82,
+    "output_frames": 82,
+    "width": 400,
+    "height": 400
+  },
+  {
+    "src": "assets/gen1-replacements/store.gif",
+    "dst": "assets/gen1-replacements/store.webp",
+    "old": 818746,
+    "new": 216818,
+    "frames": 61,
+    "output_frames": 16,
+    "width": 800,
+    "height": 268
+  },
+  {
+    "src": "assets/gen1-replacements/vocabulary.gif",
+    "dst": "assets/gen1-replacements/vocabulary.webp",
+    "old": 500022,
+    "new": 263478,
+    "frames": 61,
+    "output_frames": 16,
+    "width": 800,
+    "height": 268
+  },
+  {
+    "src": "assets/rev-mood-original-5.gif",
+    "dst": "assets/rev-mood-original-5.webp",
+    "old": 366058,
+    "new": 113658,
+    "frames": 60,
+    "output_frames": 55,
+    "width": 150,
+    "height": 133
+  },
+  {
+    "src": "assets/gen2-live/g2-result-chinese-780d2a42-41df-4ae6-8fe3-2bbb0e524c78.gif",
+    "dst": "assets/gen2-live/g2-result-chinese-780d2a42-41df-4ae6-8fe3-2bbb0e524c78.webp",
+    "old": 357694,
+    "new": 303088,
+    "frames": 61,
+    "output_frames": 31,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/rev-mood-v2-5.gif",
+    "dst": "assets/rev-mood-v2-5.webp",
+    "old": 348728,
+    "new": 161526,
+    "frames": 61,
+    "output_frames": 55,
+    "width": 226,
+    "height": 200
+  },
+  {
+    "src": "assets/gen1-replacements/learning.gif",
+    "dst": "assets/gen1-replacements/learning.webp",
+    "old": 315178,
+    "new": 257354,
+    "frames": 61,
+    "output_frames": 23,
+    "width": 800,
+    "height": 268
+  },
+  {
+    "src": "assets/gen2-live/listening-practice-4459bc34-85be-46ec-9acd-99750f1b60b6.gif",
+    "dst": "assets/gen2-live/listening-practice-4459bc34-85be-46ec-9acd-99750f1b60b6.webp",
+    "old": 309620,
+    "new": 217382,
+    "frames": 121,
+    "output_frames": 81,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/gen2-live/g2-result-poem-2152f9c1-3e69-4f8b-b045-b073df81c104.gif",
+    "dst": "assets/gen2-live/g2-result-poem-2152f9c1-3e69-4f8b-b045-b073df81c104.webp",
+    "old": 265367,
+    "new": 180228,
+    "frames": 61,
+    "output_frames": 31,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/gen2-live/feedback-device-2bf287a9-e210-4cbc-813f-14dbf105d064.gif",
+    "dst": "assets/gen2-live/feedback-device-2bf287a9-e210-4cbc-813f-14dbf105d064.webp",
+    "old": 249103,
+    "new": 130922,
+    "frames": 61,
+    "output_frames": 15,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/rev-mood-v2-3.gif",
+    "dst": "assets/rev-mood-v2-3.webp",
+    "old": 144273,
+    "new": 111826,
+    "frames": 31,
+    "output_frames": 31,
+    "width": 226,
+    "height": 200
+  },
+  {
+    "src": "assets/gen2-live/rev-settings-all-2b791f11-ce31-40c3-abb3-5b670e3b01e5.gif",
+    "dst": "assets/gen2-live/rev-settings-all-2b791f11-ce31-40c3-abb3-5b670e3b01e5.webp",
+    "old": 142127,
+    "new": 86208,
+    "frames": 61,
+    "output_frames": 16,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/gen2-live/feedback-network-fa414628-ac37-422a-9b7b-76072ced71c9.gif",
+    "dst": "assets/gen2-live/feedback-network-fa414628-ac37-422a-9b7b-76072ced71c9.webp",
+    "old": 111669,
+    "new": 41872,
+    "frames": 61,
+    "output_frames": 9,
+    "width": 640,
+    "height": 172
+  },
+  {
+    "src": "assets/rev-mood-v2-2.gif",
+    "dst": "assets/rev-mood-v2-2.webp",
+    "old": 110771,
+    "new": 64412,
+    "frames": 61,
+    "output_frames": 37,
+    "width": 226,
+    "height": 200
+  },
+  {
+    "src": "assets/rev-mood-v2-7.gif",
+    "dst": "assets/rev-mood-v2-7.webp",
+    "old": 106861,
+    "new": 66278,
+    "frames": 61,
+    "output_frames": 28,
+    "width": 234,
+    "height": 200
+  },
+  {
+    "src": "assets/rev-mood-v2-8.gif",
+    "dst": "assets/rev-mood-v2-8.webp",
+    "old": 106861,
+    "new": 66278,
+    "frames": 61,
+    "output_frames": 28,
+    "width": 234,
+    "height": 200
+  }
+]

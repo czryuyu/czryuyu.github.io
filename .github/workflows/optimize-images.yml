@@ -1,0 +1,38 @@
+name: Optimize portfolio images
+on:
+  push:
+    branches: [portfolio-webp-staging]
+    paths: [deployment/priority.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-webp
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/portfolio-webp-staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Encode and verify presentation media
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check Pillow==13.0.0
+          mkdir published
+          git archive HEAD -- .nojekyll assets *.html *.css *.js | tar -x -C published
+          python3 deployment/optimize.py published --stats /tmp/webp-stats.json
+          python3 deployment/priority.py published
+          for entry in published/*.js; do node --check "$entry"; done
+          cp /tmp/webp-stats.json deployment/webp-stats.json
+      - name: Save verified optimized website
+        run: |
+          set -euo pipefail
+          git add -- published deployment/webp-stats.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Build compressed portfolio media'
+          git push origin HEAD:portfolio-webp-staging

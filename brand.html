@@ -830,6 +830,43 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
 .portfolio-case-start body > :is(header, main:not(#case-page), footer){display:none}
 #case-loading-hint:not([hidden]){position:fixed;z-index:10000;inset:auto 1rem 1rem auto;max-width:calc(100% - 2rem);padding:.75rem 1rem;border-radius:12px;background:#fff;color:#30313b;border:1px solid #e6e0ee;box-shadow:0 3px 22px #30244518;font-size:14px}
 #case-loading-hint button{margin-left:.5rem}
+.case-header .case-contribution-block {
+  max-width: 530px;
+  margin: 20px 0 16px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line, #ece8f0);
+}
+#case-page .case-header .case-contribution-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .12em;
+}
+.case-contribution {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.case-contribution > div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.case-contribution dt {
+  color: var(--case-accent, #713ac8);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.case-contribution dd {
+  margin: 0;
+  color: #494455;
+  font-size: 14px;
+  line-height: 1.6;
+}
 </style>
 </head>
 <body data-page="brand">

@@ -4,6 +4,7 @@
   const gallery = document.querySelector('#home-gallery');
   if (!data || !gallery) return;
   const track = document.querySelector('#gallery-track');
+  const workSection = gallery.closest('.home-work');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
   const storageKey = 'czr-gallery-v3';
@@ -24,7 +25,7 @@
   const profile = document.querySelector('#profile-dialog');
   const reelControls = document.querySelector('.reel-bottom');
   const playbackButton = document.querySelector('#reel-playback');
-  const reelDelay = 3000;
+  const reelDelay = 2500;
   let playbackPaused = saved.playbackPaused === true;
   let reelTimer = 0;
   let reelInView = false;
@@ -83,7 +84,15 @@
     const works = visibleWorks();
     const index = works.findIndex(work => work.id === selected);
     const compact = gallery.clientWidth < 700;
-    const cardWidth = Math.min(compact ? gallery.clientWidth * .78 : gallery.clientWidth * .44, 640);
+    const preferredWidth = Math.min(compact ? gallery.clientWidth * .78 : gallery.clientWidth * .44, 640);
+    let cardWidth = preferredWidth;
+    if (view === 'reel') {
+      const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const galleryOffset = gallery.getBoundingClientRect().top - workSection.getBoundingClientRect().top;
+      const copySpace = parseFloat(getComputedStyle(gallery).getPropertyValue('--reel-copy-space'));
+      const coverSpace = window.innerHeight - scrollPadding - galleryOffset - copySpace - reelControls.offsetHeight - 8;
+      cardWidth = Math.min(preferredWidth, Math.max(compact ? 160 : 200, coverSpace * 4 / 3));
+    }
     const step = cardWidth * (compact ? .83 : .87);
     gallery.style.setProperty('--reel-width', `${cardWidth}px`);
     track.querySelectorAll('.gallery-card').forEach(card => {
@@ -225,6 +234,18 @@
   document.addEventListener('visibilitychange', syncReelPlayback);
   window.addEventListener('pageshow', syncReelPlayback);
 
+  document.querySelector('.home-hero-action[href="#work"]')?.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    category = 'all';
+    view = 'reel';
+    selected = 'pen-gen2';
+    shuffledIds = null;
+    playbackPaused = false;
+    hoveredCover = null;
+    render();
+    persist();
+  });
+
   document.querySelector('.home-filters').addEventListener('click', event => {
     const button = event.target.closest('[data-gallery-filter]');
     if (!button) return;
@@ -358,45 +379,10 @@
     slot.style.removeProperty('--pen-shift');
   }));
   new ResizeObserver(() => positionCards()).observe(gallery);
+  window.addEventListener('resize', () => positionCards());
 
   document.querySelector('.drawer-introduction').textContent = data.profile.introduction;
-  const portrait = document.createElement('img');
-  portrait.src = data.profile.heroPortrait.src;
-  portrait.alt = data.profile.heroPortrait.alt;
-  portrait.width = 922;
-  portrait.height = 1152;
-  document.querySelector('.portrait-photo').append(portrait);
   document.querySelector('.drawer-portrait-image').src = data.profile.portrait.src;
-  document.querySelectorAll('.portrait-flower').forEach(flower => {
-    flower.addEventListener('click', () => {
-      flower.setAttribute('aria-pressed', String(flower.getAttribute('aria-pressed') === 'false'));
-    });
-  });
-  const hero = document.querySelector('.home-intro');
-  let heroPointerFrame = 0;
-  function resetHeroPointer() {
-    cancelAnimationFrame(heroPointerFrame);
-    hero.style.setProperty('--hero-px', '0px');
-    hero.style.setProperty('--hero-py', '0px');
-    hero.style.setProperty('--hero-rx', '0deg');
-    hero.style.setProperty('--hero-ry', '0deg');
-  }
-  hero.addEventListener('pointermove', event => {
-    if (reduced.matches || coarse.matches || event.pointerType !== 'mouse' || event.buttons || document.querySelector('dialog[open]')) return;
-    const box = hero.getBoundingClientRect();
-    const x = Math.max(-.5, Math.min(.5, (event.clientX - box.left) / box.width - .5));
-    const y = Math.max(-.5, Math.min(.5, (event.clientY - box.top) / box.height - .5));
-    cancelAnimationFrame(heroPointerFrame);
-    heroPointerFrame = requestAnimationFrame(() => {
-      hero.style.setProperty('--hero-px', x * 42 + 'px');
-      hero.style.setProperty('--hero-py', y * 29 + 'px');
-      hero.style.setProperty('--hero-rx', y * -10 + 'deg');
-      hero.style.setProperty('--hero-ry', x * 12 + 'deg');
-    });
-  }, { passive: true });
-  hero.addEventListener('pointerleave', resetHeroPointer);
-  reduced.addEventListener('change', resetHeroPointer);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) resetHeroPointer(); });
 
   const career = [...data.career].reverse();
   const timeline = document.querySelector('.career-timeline');
@@ -517,19 +503,8 @@
   });
   document.querySelector('.strength-list').innerHTML = data.strengths.map(skill => `<button type="button" data-skill-project="${skill.project}" data-skill-chapter="${skill.chapter}"><span class="strength-top"><img src="assets/home-flowers/${skill.flower}" alt="" width="40" height="40"><b aria-hidden="true">↗</b></span><span class="strength-copy"><strong>${skill.title}</strong><span>${skill.copy}</span></span></button>`).join('');
 
-  const profileEntrances = hero.querySelectorAll('.home-secondary, .profile-preview');
-  const highlightProfile = () => hero.classList.add('is-profile-linked');
-  const clearProfileHighlight = () => hero.classList.remove('is-profile-linked');
-  for (const entrance of profileEntrances) {
-    entrance.addEventListener('pointerenter', highlightProfile);
-    entrance.addEventListener('pointerleave', clearProfileHighlight);
-    entrance.addEventListener('focus', highlightProfile);
-    entrance.addEventListener('blur', clearProfileHighlight);
-  }
-
   function openProfile(trigger) {
     if (profile.open) return;
-    clearProfileHighlight();
     profileTrigger = trigger;
     profileClosing = false;
     profile.classList.remove('is-closing');
@@ -587,6 +562,9 @@
   }
   document.querySelectorAll('.bloom-zone').forEach(zone => {
     const layer = zone.querySelector('.flower-layer');
+    const landingLayer = zone.matches('.home-hero') ? document.querySelector('.landing-flower-layer') : null;
+    const trailLayer = landingLayer || layer;
+    const pointerArea = landingLayer ? document : zone;
     for (let index = 0; index < 3; index++) {
       const flower = document.createElement('img');
       flower.src = data.flowers[index];
@@ -594,10 +572,19 @@
       flower.className = `static-flower static-flower-${index}`;
       layer.append(flower);
     }
-    zone.addEventListener('pointermove', event => {
+    pointerArea.addEventListener('pointermove', event => {
       if (reduced.matches || coarse.matches || event.pointerType !== 'mouse' || event.buttons || document.querySelector('dialog[open]')) return;
+      if (landingLayer) {
+        const overHero = event.target.closest('.home-hero');
+        const header = event.target.closest('.site-header');
+        const overHeader = header && zone.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+        if (!overHero && !overHeader) {
+          if (previousZone === zone) previousPoint = null;
+          return;
+        }
+      }
       if (event.target.closest('a,button,input,.hero-skills,.portrait-vignette')) { previousPoint = null; return; }
-      const bounds = zone.getBoundingClientRect();
+      const bounds = trailLayer.getBoundingClientRect();
       const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
       if (previousZone === zone && previousPoint && Math.hypot(point.x - previousPoint.x, point.y - previousPoint.y) < 55) return;
       previousPoint = point;
@@ -620,12 +607,12 @@
       flower.style.setProperty('--turn', `${Math.random() * 60 - 30}deg`);
       flower.style.setProperty('--drift', `${drift}px`);
       flower.style.animationDuration = `${1100 + Math.random() * 500}ms`;
-      layer.append(flower);
+      trailLayer.append(flower);
       flowers.add(flower);
       if (flowers.size > 16) { const oldest = flowers.values().next().value; oldest.remove(); flowers.delete(oldest); }
       flower.addEventListener('animationend', () => { flowers.delete(flower); flower.remove(); }, { once: true });
     }, { passive: true });
-    zone.addEventListener('pointerleave', () => { previousPoint = null; previousZone = null; });
+    pointerArea.addEventListener('pointerleave', () => { previousPoint = null; previousZone = null; });
   });
   reduced.addEventListener('change', clearFlowers);
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearFlowers(); });

@@ -23,11 +23,12 @@ window.HeadphonesStory = (() => {
     off:'M3 3l18 18M9 5a3 3 0 0 1 6 1v5m-6-1v2a3 3 0 0 0 5 2M5 11v1a7 7 0 0 0 12 5m2-5v-1M12 19v3'
   };
   const icon = name => `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
-  function intro() {
+  function intro(contribution = '') {
     return `<header class="case-header hp-intro">
       <p class="eyebrow">${icon('sound')} XDF-E2 · 新东方智能学习耳机</p>
       <h1 id="case-title" tabindex="-1">听见<span>反馈，</span><br>让操作有把握。</h1>
       <p>切换音源、插麦跟读，学生不用看屏幕，也能听出操作是否生效。</p>
+      ${contribution}
       <button type="button" data-section="solution" class="hp-action">探索交互设计</button>
     </header>`;
   }

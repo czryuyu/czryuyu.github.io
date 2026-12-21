@@ -2,7 +2,7 @@ const projects = {
   "dictionary-gen1": {
     "title": "一代词典笔",
     "type": "Android · 产品规划与设备端 UI/UX",
-    "intro": "从产品规划到实机落地",
+    "intro": "面向学生与家长，把查词与日常学习装进一支入门词典笔。",
     "scope": "产品规划、信息架构、UI / 交互设计、研发协同与实机验收",
     "sections": [
       [
@@ -1046,8 +1046,8 @@ Object.assign(projects, {
     title: '周边定制小程序',
     type: '宠物定制 · 小程序与管理后台',
     status: 'prelaunch',
-    intro: '喵绘定制，为宠物周边定制设计的创作与管理工具。与朋友共同推进，我负责产品结构与体验定义，朋友负责开发部署。',
-    scope: '产品结构与体验定义；朋友负责开发与部署',
+    intro: '喵绘定制是宠物周边的创作与管理工具。我负责产品结构与体验定义，成员 B 负责开发与部署。',
+    scope: '产品结构与体验定义。成员 B 负责开发与部署。',
     sections: [
       ['项目背景', '从真实业务出发，重新组织创作与管理的关系。'],
       ['A / B 协作', '产品定义与开发实现，围绕同一个任务目标衔接。'],
@@ -1195,6 +1195,42 @@ function expandedSeries(key, chapter) {
   }).join('') + '</div>';
 }
 let disposeGen2Case;
+const caseContributions = {
+  'dictionary-gen1': [
+    ['我负责', '参与竞品研究与功能规划，负责设备端 UI 与交互设计，协同研发进行实机验收。'],
+    ['关键决策', '将 9 项功能组织为基础工具、背单词和听力宝三屏，把高频工具放在第一屏。'],
+    ['实机验证', '检查查词、背单词和听力路径，核对界面还原与状态反馈，跟进新版复测。']
+  ],
+  'dictionary-gen2': [
+    ['我负责', '重构设备端信息架构，负责 UI 与交互设计，协同研发做实机验证。'],
+    ['关键决策', '功能从 9 项增至 14 项后，按查词、词汇学习和听力重组入口，明确触屏与 Home 键的分工。'],
+    ['实机验证', '记录扫描识别异常及触发条件，跟进研发处理，在新版复测多音字、俗语和地名等场景。']
+  ],
+  headphones: [
+    ['我负责', '定义和验证拨轮切换、插麦耳返等无屏交互，并参与包装开发和上市协作。'],
+    ['关键决策', '拨轮切换音源，通过实际播放确认切换。插入麦克风后自动开启耳返。'],
+    ['实机验证', '核对插麦后的耳返开启和拔出后的关闭，用同一组操作复测异常。']
+  ],
+  eink: [
+    ['我负责', '独立负责学习流程、实体按键交互、设备端 UI 与组件规范。'],
+    ['关键决策', '用方向键移动焦点、确认键选择、返回键回到上一级，发音键播放词条读音。'],
+    ['设计交付', '完成核心学习流程、焦点与状态反馈、界面和组件规范，供设备端实现。']
+  ],
+  custom: [
+    ['我负责', '定义小程序与后台的产品结构和页面交互。'],
+    ['关键决策', '小程序供用户创作，后台供商家管理素材与任务。'],
+    ['协作分工', '成员 B 负责开发、技术接入与部署。']
+  ]
+};
+
+function renderCaseContribution(key) {
+  const rows = caseContributions[key];
+  if (!rows) return '';
+  return '<div class="case-contribution-block"><p class="case-contribution-label" lang="en">MY CONTRIBUTION</p><dl class="case-contribution" aria-label="我的项目贡献">' +
+    rows.map(([label, description]) => '<div><dt>' + label + '</dt><dd>' + description + '</dd></div>').join('') +
+    '</dl></div>';
+}
+
 function renderCase(key) {
   disposeGen2Case?.();
   disposeGen2Case = null;
@@ -1223,15 +1259,16 @@ function renderCase(key) {
     return;
   }
   caseContent.classList.toggle('sx-case-content', key === 'commercial');
+  const contribution = renderCaseContribution(key);
   if (key === 'eink') {
-    disposeGen2Case = window.EinkCase.mount(caseContent);
+    disposeGen2Case = window.EinkCase.mount(caseContent, contribution);
     document.querySelector('#case-toolbar-name').textContent = '墨水屏';
     caseShareButton.textContent = '复制案例链接';
     caseShareButton.disabled = false;
     return;
   }
   if (key === 'dictionary-gen2' && window.Gen2Case) {
-    caseContent.innerHTML = '<div class="case-share-status" role="status"></div>' + window.Gen2Case.render(projects[key].scope);
+    caseContent.innerHTML = '<div class="case-share-status" role="status"></div>' + window.Gen2Case.render(projects[key].scope, contribution);
     disposeGen2Case = window.Gen2Case.mount(caseContent);
     document.querySelector('#case-toolbar-name').textContent = projects[key].title;
     caseShareButton.textContent = '复制案例链接';
@@ -1247,7 +1284,7 @@ function renderCase(key) {
   const titleTag = fullPage ? 'h1' : 'h2';
   const chapterTag = fullPage ? 'h2' : 'h3';
   const caseTitle = isGen1 ? '新东方×商务印书馆<span class="g1-project-generation">词典笔（一代）</span>' : project.title;
-  const intro = key === 'custom' ? window.CustomCase.intro() : key === 'headphones' ? window.HeadphonesStory.intro() : key === 'ip' ? window.IPCase.intro() : key === 'wudang' ? window.WudangCase.intro() : '<header class="case-header"><p class="eyebrow">' + project.type + '</p><' + titleTag + ' id="case-title" tabindex="-1">' + caseTitle + '</' + titleTag + '><p>' + project.intro + '</p>' + (isGen1 ? '<button type="button" class="g1-hero-action" data-section="architecture">查看三屏首页</button>' : '') + '</header>';
+  const intro = key === 'custom' ? window.CustomCase.intro(contribution) : key === 'headphones' ? window.HeadphonesStory.intro(contribution) : key === 'ip' ? window.IPCase.intro() : key === 'wudang' ? window.WudangCase.intro() : '<header class="case-header"><p class="eyebrow">' + project.type + '</p><' + titleTag + ' id="case-title" tabindex="-1">' + caseTitle + '</' + titleTag + '><p>' + project.intro + '</p>' + contribution + (isGen1 ? '<button type="button" class="g1-hero-action" data-section="architecture">查看三屏首页</button>' : '') + '</header>';
   const summary = key === 'gift-packaging' ? '' : key === 'headphones' ? window.HeadphonesStory.summary() : key === 'ip' ? window.IPCase.summary() : key === 'wudang' ? window.WudangCase.summary() : '<dl class="case-meta"><div><dt>项目领域</dt><dd>' + project.type + '</dd></div><div><dt>本人工作范围</dt><dd>' + project.scope + '</dd></div></dl>';
   const artwork = key === 'custom' ? window.CustomCase.hero() : key === 'commercial' ? window.ShanxiCase.hero() : key === 'wudang' ? window.WudangCase.hero() : key === 'headphones' ? window.HeadphonesStory.hero() : isGen1 ? window.Gen1Case.hero() : '<figure class="case-hero-image">' + imageButton(media[key][0]) + '<figcaption>' + media[key][0].caption + (key === 'gift-packaging' ? '' : ' · 点击放大查看') + '</figcaption></figure>';
   const leadClass = key === 'custom' ? 'case-split-lead g1-lead' : key === 'ip' ? 'ip-opening' : key === 'wudang' ? 'wudang-opening'

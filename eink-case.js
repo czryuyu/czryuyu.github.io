@@ -107,10 +107,11 @@ window.EinkCase = (() => {
     }, { once: true });
   }
 
-  function mount(container) {
+  function mount(container, contribution = '') {
     const template = document.createElement('template');
     template.innerHTML = markup;
     const opening = template.content.querySelector('.eink-opening');
+    opening.querySelector('.case-header .g2-explore').insertAdjacentHTML('beforebegin', contribution);
     const contents = template.content.querySelector('.case-contents');
     container.innerHTML = '<div class="case-share-status" role="status"></div><div class="eink-shell gen2-case"><div class="case-reading"><div class="case-body"><div class="eink-host"></div></div></div></div><div class="case-footer"><button type="button" data-return>返回作品展廊</button><button type="button" data-next-project="custom"><span>下一个案例</span><strong>周边定制小程序</strong></button></div>';
     const shell = container.querySelector('.eink-shell');

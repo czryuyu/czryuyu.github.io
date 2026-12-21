@@ -91,9 +91,9 @@
     return placeholder(s.view === 'practice' ? '自由练习' : '键盘查词', '界面待补充，可以返回继续体验');
   }
   const prelude = typeof module === 'object' && module.exports ? require('./gen2-prelude.js') : root.Gen2Prelude;
-  function render(scope) {
+  function render(scope, contribution = '') {
     const sections = [['background','从硬件升级，到体验重构'],['architecture','功能增长，入口保持清晰'],['components','建立二代的新组件与规范'],['solution','触屏与实体键，共同完成交互'],['experience','从查一个词，到持续学习'],['delivery','让设计在设备上成立']];
-    return `<article class="gen2-case">${prelude.intro(scope)}
+    return `<article class="gen2-case">${prelude.intro(scope, contribution)}
     <div class="case-reading"><div class="case-contents"><button type="button" class="case-chapters-toggle" aria-expanded="false" aria-controls="case-chapters">案例章节</button><nav id="case-chapters" class="case-nav" aria-label="案例章节">${sections.map(([id,title])=>`<button type="button" data-section="${id}">${title}</button>`).join('')}</nav></div><div class="case-body">
     ${prelude.background()}${prelude.architecture()}${prelude.components()}${prelude.solution()}
     <section class="case-section" id="case-experience"><h2 data-case-heading tabindex="-1">${sections[4][1]}</h2><div class="gen2-flow-story"><h3>扫描查词：从输入到阅读</h3><p>扫描与键盘分为两个入口。先用示例扫描进入释义，在有限屏幕里按层级浏览词典内容，并保留失败后重新扫描的恢复路径。</p><button type="button" data-gen2-jump="scan">体验扫描查词</button><section class="gen2-lab" aria-labelledby="gen2-lab-title"><div class="gen2-lab-heading"><p class="eyebrow">TRY THE EXPERIENCE</p><h2 id="gen2-lab-title">拿起这支笔，先查一个词。</h2><p>点屏幕入口、拖动切屏，或试试机身旁的 Home 键。</p></div><div class="pen-task-nav" role="group" aria-label="选择体验任务">${[['scan','扫描查词'],['vocabulary','背单词'],['player','听力跟读']].map(([view,label])=>actionButton(label,'open',`data-view="${view}"`)).join('')}</div><div class="pen-device"><div class="pen-top-edge" aria-hidden="true"></div><div class="pen-screen" tabindex="0" role="region" aria-label="二代词典笔演示屏幕，桌面用上下方向键切屏，PageDown 打开控制中心"></div><button type="button" class="pen-home" aria-label="Home：短按回首页，长按进入语音助手" title="短按回首页，长按进入语音助手"><span></span></button></div>

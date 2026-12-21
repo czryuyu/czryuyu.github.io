@@ -831,13 +831,50 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
 .portfolio-case-start body > :is(header, main:not(#case-page), footer){display:none}
 #case-loading-hint:not([hidden]){position:fixed;z-index:10000;inset:auto 1rem 1rem auto;max-width:calc(100% - 2rem);padding:.75rem 1rem;border-radius:12px;background:#fff;color:#30313b;border:1px solid #e6e0ee;box-shadow:0 3px 22px #30244518;font-size:14px}
 #case-loading-hint button{margin-left:.5rem}
+.case-header .case-contribution-block {
+  max-width: 530px;
+  margin: 20px 0 16px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line, #ece8f0);
+}
+#case-page .case-header .case-contribution-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .12em;
+}
+.case-contribution {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.case-contribution > div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.case-contribution dt {
+  color: var(--case-accent, #713ac8);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.case-contribution dd {
+  margin: 0;
+  color: #494455;
+  font-size: 14px;
+  line-height: 1.6;
+}
 </style>
 </head>
 <body data-page="ux">
 <a class="skip-link" href="#main-content">跳到主要内容</a>
 <header class="site-header"><a class="identity" href="./" aria-label="陈贞如，返回首页"><span class="site-monogram" aria-hidden="true">zr.</span><span>陈贞如<small>CHEN ZHENRU</small></span></a><nav aria-label="主导航"><a href="./">首页</a><a href="ux.html" aria-current="page">UI UX与智能硬件</a><a href="brand.html">周边衍生品与包装视觉</a><a href="about.html">关于与联系</a></nav></header>
 <main id="main-content" tabindex="-1"><section class="collection-intro section-container" aria-labelledby="page-title"><p class="eyebrow">UI / UX & HARDWARE</p><h1 id="page-title" tabindex="-1">UI UX与智能硬件</h1><p class="collection-lead">从带屏设备到无屏交互，<br>让使用任务拥有清晰的路径与反馈。</p><div class="collection-focus"><span>一代 Android</span><span>二代 Linux</span><span>无屏交互</span><span>墨水屏 · V2.1</span><span>宠物定制 · 创作与管理</span></div></section>
-<section class="work section-container collection-work" id="work" aria-labelledby="work-title"><div class="work-controls"><div><h2 id="work-title" tabindex="-1">项目与实践</h2><p class="filter-status" role="status">5 个项目</p></div><div class="view-switch" role="group" aria-label="作品展示方式"><button type="button" data-layout="grid" aria-pressed="true">图集</button><button type="button" data-layout="list" aria-pressed="false">列表</button></div></div><div class="project-grid"><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=dictionary-gen1#work" data-project="dictionary-gen1"><div class="project-cover expanded-cover"><span class="cover-label">Android · 九项功能</span><img src="assets/dictionary-product.webp" width="649" height="601" alt="一代词典笔作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>一代词典笔</h3><span>UI UX与智能硬件</span></div><p>从产品规划到实机落地，建立初代词典笔的功能与界面体系。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=dictionary-gen2#work" data-project="dictionary-gen2"><div class="project-cover expanded-cover"><span class="cover-label">Linux · 十四项功能</span><img src="assets/perf122/ux-gen2.webp" width="1086" height="1448" alt="二代词典笔作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>二代词典笔</h3><span>UI UX与智能硬件</span></div><p>围绕新系统与按键分工，重新组织查词、词汇学习和听力路径。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=headphones#work" data-project="headphones"><div class="project-cover expanded-cover"><span class="cover-label">实体按键 · 无屏交互</span><img src="assets/perf122/ux-headphones.webp" width="4096" height="2875" alt="智能学习耳机作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>智能学习耳机</h3><span>UI UX与智能硬件</span></div><p>通过实体按键、语音和灯光反馈建立可理解的无屏操作。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="./?project=eink#work" data-project="eink"><div class="project-cover expanded-cover"><span class="cover-label">设备端 UI/UX · V2.1</span><img src="assets/perf122/eink-device.webp" width="1448" height="1086" alt="墨水屏作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>墨水屏</h3><span>UI UX与智能硬件</span></div><p>墨水屏设备端 UI/UX 设计，探索实体按键、信息层级与视觉系统。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=custom#work" data-project="custom"><div class="project-cover expanded-cover"><span class="cover-label">创作与管理 · 备案中</span><img src="assets/case-placeholder.png" width="1200" height="760" alt="周边定制小程序作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>周边定制小程序</h3><span>UI UX与智能硬件</span></div><p>与朋友协作的宠物定制项目，展示用户创作与商家管理的产品结构和界面体验。</p></a></article></div></section>
+<section class="work section-container collection-work" id="work" aria-labelledby="work-title"><div class="work-controls"><div><h2 id="work-title" tabindex="-1">项目与实践</h2><p class="filter-status" role="status">5 个项目</p></div><div class="view-switch" role="group" aria-label="作品展示方式"><button type="button" data-layout="grid" aria-pressed="true">图集</button><button type="button" data-layout="list" aria-pressed="false">列表</button></div></div><div class="project-grid"><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=dictionary-gen1#work" data-project="dictionary-gen1"><div class="project-cover expanded-cover"><span class="cover-label">Android · 九项功能</span><img src="assets/dictionary-product.webp" width="649" height="601" alt="一代词典笔作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>一代词典笔</h3><span>UI UX与智能硬件</span></div><p>从产品规划到实机落地，建立初代词典笔的功能与界面体系。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=dictionary-gen2#work" data-project="dictionary-gen2"><div class="project-cover expanded-cover"><span class="cover-label">Linux · 十四项功能</span><img src="assets/perf122/ux-gen2.webp" width="1086" height="1448" alt="二代词典笔作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>二代词典笔</h3><span>UI UX与智能硬件</span></div><p>围绕新系统与按键分工，重新组织查词、词汇学习和听力路径。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=headphones#work" data-project="headphones"><div class="project-cover expanded-cover"><span class="cover-label">实体按键 · 无屏交互</span><img src="assets/perf122/ux-headphones.webp" width="4096" height="2875" alt="智能学习耳机作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>智能学习耳机</h3><span>UI UX与智能硬件</span></div><p>通过实体按键、语音和灯光反馈建立可理解的无屏操作。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="./?project=eink#work" data-project="eink"><div class="project-cover expanded-cover"><span class="cover-label">设备端 UI/UX · V2.1</span><img src="assets/perf122/eink-device.webp" width="1448" height="1086" alt="墨水屏作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>墨水屏</h3><span>UI UX与智能硬件</span></div><p>墨水屏设备端 UI/UX 设计，探索实体按键、信息层级与视觉系统。</p></a></article><article class="project" data-category="UI UX与智能硬件"><a class="project-link project-card" href="ux.html?project=custom#work" data-project="custom"><div class="project-cover expanded-cover"><span class="cover-label">创作与管理 · 备案中</span><img src="assets/case-placeholder.png" width="1200" height="760" alt="周边定制小程序作品封面" loading="lazy"><span class="open-bubble" aria-hidden="true">＋</span></div><div class="project-caption"><h3>周边定制小程序</h3><span>UI UX与智能硬件</span></div><p>我负责用户端与商家端的产品结构及页面交互，成员 B 负责开发与部署。</p></a></article></div></section>
 <section class="expanded-previews section-container" aria-labelledby="preview-title"><p class="eyebrow">A CLOSER LOOK</p><h2 id="preview-title">展开，看看设计的细节。</h2><p class="expanded-intro">完整画面直接展示。进入案例，可以继续查看设计过程与更多作品。</p><article class="preview-story"><header><h3>一代词典笔</h3><a class="underlined-link" href="ux.html?project=dictionary-gen1#work">阅读案例与完整作品</a></header><figure class="inline-work"><a href="ux.html?project=dictionary-gen1&image=gen1-home-tools#work" aria-label="放大查看一代词典笔 · 基础工具首页"><img src="assets/gen1-home-tools.png" width="426" height="90" alt="一代词典笔 · 基础工具首页" loading="lazy"></a><figcaption>一代词典笔 · 基础工具首页</figcaption></figure></article><article class="preview-story"><header><h3>二代词典笔</h3><a class="underlined-link" href="ux.html?project=dictionary-gen2#work">阅读案例与完整作品</a></header><figure class="inline-work"><a href="ux.html?project=dictionary-gen2&image=dictionary-home#work" aria-label="放大查看二代词典笔 · 功能入口与内容分层"><img src="assets/dictionary-home.webp" width="1000" height="619" alt="二代词典笔 · 功能入口与内容分层" loading="lazy"></a><figcaption>二代词典笔 · 功能入口与内容分层</figcaption></figure></article><article class="preview-story"><header><h3>智能学习耳机</h3><a class="underlined-link" href="ux.html?project=headphones#work">阅读案例与完整作品</a></header><figure class="inline-work"><a href="ux.html?project=headphones&image=headphones-full#work" aria-label="放大查看学习耳机 · 完整产品图"><img src="assets/perf122/ux-headphones.webp" width="4096" height="2875" alt="学习耳机 · 完整产品图" loading="lazy"></a><figcaption>学习耳机 · 完整产品图</figcaption></figure></article></section>
 <div class="page-next section-container"><p>继续探索</p><a href="brand.html">探索周边衍生品与包装视觉</a><a class="underlined-link" href="about.html#contact">交流工作与项目</a></div></main>
 <footer class="site-footer"><span>© 2026 陈贞如</span><span>从想法，到被使用的那一步。</span><a href="about.html#contact">交流工作与项目</a></footer>

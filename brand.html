@@ -7,29 +7,29 @@
   <meta name="description" content="展示新东方IP小书人、武当山文创衍生品以及新东方、山西文创与红色文创礼盒项目。">
   <title>周边衍生品与包装视觉 · 陈贞如</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%237c46e8'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E如%3C/text%3E%3C/svg%3E">
-<script>window.PortfolioCaseAssets={"dictionary-gen1":[true,true],"dictionary-gen2":[true,true],"headphones":[true,true],"eink":[true,true],"custom":[true,true],"ip":[true,true],"wudang":[true,true],"hebei":[true,true],"commercial":[true,true],"xdf-packaging":[true,false],"gift-packaging":[false,false]};
 
-(()=>{
-  const assets='assets/perf122/';
-  const key=new URLSearchParams(location.search).get('project');
-  const k=key==='dictionary'?'dictionary-gen2':key;
-  const files=Object.hasOwn(window.PortfolioCaseAssets,k)&&window.PortfolioCaseAssets[k];
-  function preload(path,as){
-    const link=document.createElement('link');
-    link.rel='preload';link.as=as;link.href=path;document.head.append(link);
-  }
-  if(files){
-    document.documentElement.classList.add('portfolio-case-start');
-    if(files[0])preload(assets+k+'.css','style');
-    if(files[1])preload(assets+k+'.js','script');
-    const hero=({"dictionary-gen1":["dictionary-product.webp"],"eink":["perf122/eink-device.webp"],"dictionary-gen2":["perf122/gen2-product-overview.webp"],"hebei":["perf122/hebei-header.webp"],"gift-packaging":["perf122/gift-set.webp"],"headphones":["hp-angle.webp"],"ip":["ip-reading.webp","ip-sticker.webp"],"xdf-packaging":["xdf/hero-cover.webp"],"wudang":["perf122/wudang-kv.webp"],"commercial":["perf122/shanxi-hero.webp"],"custom":["perf122/custom-admin.webp","perf122/custom-editor.webp"]})[k]||[];
-    for(const src of hero)preload('assets/'+src,'image');
-  } else if(location.hash==='#work'&&!new URLSearchParams(location.search).has('item')&&!new URLSearchParams(location.search).has('category')){
-    preload('assets/gallery-fast/pen-gen1.webp','image');
-  }
-})();
-</script>
-<script src="assets/perf122/core.js" defer></script>
+<script>(()=>{
+ const asset=window.PortfolioCaseAssets={"dictionary-gen1":[true,true,["assets/dictionary-product.webp"]],"dictionary-gen2":[true,true,["assets/perf124/gen2-lead.webp"]],"headphones":[true,true,["assets/hp-angle.webp"]],"eink":[true,true,["assets/perf122/eink-device.webp"]],"custom":[true,true,["assets/perf122/custom-admin.webp","assets/perf122/custom-editor.webp"]],"ip":[true,true,["assets/ip-reading.webp","assets/ip-sticker.webp"]],"wudang":[true,true,["assets/perf124/wudang-lead.webp"]],"hebei":[true,true,["assets/perf124/hebei-lead.webp"]],"commercial":[true,true,["assets/perf122/shanxi-hero.webp"]],"xdf-packaging":[true,false,["assets/xdf/hero-cover.webp"]],"gift-packaging":[false,false,["assets/perf122/gift-set.webp"]]};
+ const p=new URLSearchParams(location.search);
+ const key=p.get('project')==='dictionary'?'dictionary-gen2':p.get('project');
+ function preload(href,as,priority){
+  const l=document.createElement('link');l.rel='preload';l.as=as;l.href=href;
+  if(priority)l.fetchPriority=priority;
+  document.head.append(l);
+ }
+ if(Object.hasOwn(asset,key)){
+   document.documentElement.classList.add('portfolio-case-start');
+   const [css,js,lead]=asset[key];
+   if(css){
+    if(key==='dictionary-gen2'&&!p.has('chapter')&&!p.has('image')&&document.location.pathname.replace(/index\.html$/,'').endsWith('/')){
+      const link=document.createElement('link');link.rel='stylesheet';link.href='assets/perf124/'+key+'.css';link.id='gen2-early-css';document.head.append(link);
+    }else preload('assets/perf124/'+key+'.css','style');
+   }
+   if(js)preload('assets/perf124/'+key+'.js','script');
+   for(const src of lead)preload(src,'image','high');
+ } else if(location.hash==='#work'&&!p.has('item')&&!p.has('category'))preload('assets/gallery-fast/pen-gen1.webp','image','high');
+})();</script>
+<script src="assets/perf124/core.js" defer></script>
 <style>:root {
   --paper: #ffffff;
   --ink: #272331;
@@ -212,6 +212,43 @@ dialog::backdrop { background: #18131ddc; backdrop-filter: blur(6px); }
 .case-meta { margin: 0 64px 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: 1fr 2fr; gap: 28px; }
 .case-meta dt { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
 .case-meta dd { margin: 0; font-size: 15px; line-height: 1.8; }
+.case-header .case-contribution-block {
+  max-width: 530px;
+  margin: 20px 0 16px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line, #ece8f0);
+}
+#case-page .case-header .case-contribution-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .12em;
+}
+.case-contribution {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.case-contribution > div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.case-contribution dt {
+  color: var(--case-accent, #713ac8);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.case-contribution dd {
+  margin: 0;
+  color: #494455;
+  font-size: 14px;
+  line-height: 1.6;
+}
 .case-hero-image { margin: 0 64px; background: #fff; }
 .case-hero-image > button { display: block; border: 0; padding: 20px; width: 100%; background: transparent; }
 .case-hero-image img { max-height: 440px; width: auto; max-width: 100%; margin: auto; object-fit: contain; }
@@ -827,46 +864,9 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
   .gift-image-frame:hover, .gift-image-frame:hover img { transform:none; }
 }
 
-.portfolio-case-start body > :is(header, main:not(#case-page), footer){display:none}
-#case-loading-hint:not([hidden]){position:fixed;z-index:10000;inset:auto 1rem 1rem auto;max-width:calc(100% - 2rem);padding:.75rem 1rem;border-radius:12px;background:#fff;color:#30313b;border:1px solid #e6e0ee;box-shadow:0 3px 22px #30244518;font-size:14px}
+.portfolio-case-start body > :is(header,main:not(#case-page,#case-preview),footer){display:none}
+#case-loading-hint:not([hidden]){position:fixed;inset:auto 1rem 1rem auto;z-index:10000;max-width:calc(100% - 2rem);padding:.75rem 1rem;border-radius:12px;background:#fff;color:#30313b;border:1px solid #e6e0ee;font-size:14px}
 #case-loading-hint button{margin-left:.5rem}
-.case-header .case-contribution-block {
-  max-width: 530px;
-  margin: 20px 0 16px;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--line, #ece8f0);
-}
-#case-page .case-header .case-contribution-label {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: .12em;
-}
-.case-contribution {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-.case-contribution > div {
-  display: grid;
-  grid-template-columns: 4em minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-}
-.case-contribution dt {
-  color: var(--case-accent, #713ac8);
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.55;
-}
-.case-contribution dd {
-  margin: 0;
-  color: #494455;
-  font-size: 14px;
-  line-height: 1.6;
-}
 </style>
 </head>
 <body data-page="brand">
@@ -879,6 +879,6 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
 <footer class="site-footer"><span>© 2026 陈贞如</span><span>从想法，到被使用的那一步。</span><a href="about.html#contact">交流工作与项目</a></footer>
   <dialog id="case-dialog" aria-labelledby="case-title"><div class="case-toolbar"><span id="case-toolbar-name">项目详情</span><div><button type="button" id="share-case">复制案例链接</button><button type="button" id="close-case" aria-label="关闭项目详情">关闭 <span aria-hidden="true">×</span></button></div></div><div class="case-progress" aria-hidden="true"><i></i></div><div id="case-content"></div></dialog>
   <dialog id="image-dialog" aria-labelledby="image-title"><div class="image-toolbar"><span id="image-title">作品图片</span><div><button type="button" id="zoom-out" aria-label="缩小图片">−</button><button type="button" id="zoom-reset">100%</button><button type="button" id="zoom-in" aria-label="放大图片">＋</button><button type="button" id="close-image" aria-label="关闭图片">关闭 ×</button></div></div><div class="image-stage"><img id="large-image" alt="" draggable="false"></div><div class="image-bottom"><button type="button" id="previous-image">上一张</button><p id="image-caption"></p><button type="button" id="next-image">下一张</button></div></dialog>
-<div id="case-loading-hint" role="status" hidden><span></span><button type="button" hidden>重试</button></div>
+<div hidden id="case-loading-hint" role="status"><span></span><button type="button" hidden>重试</button></div>
 </body>
 </html>

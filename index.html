@@ -68,9 +68,9 @@
    }
    if(js)preload('assets/perf124/'+key+'.js','script');
    for(const src of lead)preload(src,'image','high');
- } else if(location.hash==='#work'&&!p.has('item')&&!p.has('category'))preload('assets/gallery-fast/pen-gen1.webp','image','high');
+ } else if(location.hash==='#work'&&!p.has('item')&&!p.has('category'))preload(matchMedia('(max-width: 760px)').matches?'assets/perf125/pen-gen1.webp':'assets/gallery-fast/pen-gen1.webp','image','high');
 })();</script>
-<script src="assets/perf124/home.js" defer></script>
+<script src="assets/perf125/home.js" defer></script>
 <style>:root {
   --paper: #ffffff;
   --ink: #272331;

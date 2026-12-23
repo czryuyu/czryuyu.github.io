@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f7f5">
 <title>动效作品选集 · Motion Room</title>
-<meta name="description" content="Power Pop! 表情动效与四季循环插画">
+<meta name="description" content="表情动效、智能硬件界面、四季插画及圣诞动态海报">
 <link rel="icon" href="m0.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#18181a;font:16px/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -47,6 +47,12 @@ dialog{background:#09090b;padding:0;border:none;width:100vw;height:100dvh;max-wi
 .season-frame iframe:focus-visible{outline:3px solid #957dfa;outline-offset:-3px}
 dialog iframe{display:none;border:0;width:100%;height:100%}dialog.canvas-view iframe{display:block}dialog.canvas-view video{display:none}
 @media(max-width:740px){.season-section{margin-top:28px}}
+
+.motion-wide{aspect-ratio:640/172;background:#080a0b;border-radius:14px;max-width:800px;margin-inline:auto}
+.motion-wide-card{max-width:800px;margin-inline:auto;width:100%}
+.poster-frame{aspect-ratio:800/1068;background:#f5f4f0}
+.new-motion-video{object-fit:contain}
+@media(max-width:740px){.motion-wide{border-radius:9px}}
 </style>
 </head>
 <body>
@@ -66,6 +72,9 @@ dialog iframe{display:none;border:0;width:100%;height:100%}dialog.canvas-view if
 </div>
 <div class="row"><h3>小屏开机动效</h3><div class="right">5 款 × 2 秒<button class="more" data-video="screen" aria-label="放大小屏开机动效"><svg><use href="#expand"/></svg></button></div></div></article>
 </div></section>
+<section class="season-section" aria-labelledby="device-title"><div class="title"><h2 id="device-title">界面交互动效</h2><p>智能硬件 · 作文批改</p></div>
+<article class="motion-wide-card"><div class="frame motion-wide"><video class="new-motion-video" id="essay-review" aria-label="英语作文批改" data-src="essay-review.mp4" poster="essay-review-preview.webp" playsinline muted loop preload="none"></video></div>
+<div class="row"><h3>英语作文批改</h3><div class="right">11.8 秒循环<button class="more" data-video="essay-review" aria-label="放大英语作文批改"><svg><use href="#expand"/></svg></button></div></div></article></section>
 <section class="season-section" aria-labelledby="season-title"><div class="title"><h2 id="season-title">四季动效</h2><p>季节主题 · 循环插画</p></div>
 <div class="gallery">
 <article><div class="frame season-frame" style="--season-bg:#fafbf3"><img src="spring-preview.webp" alt="" loading="lazy" width="512" height="512"><iframe class="season-player" data-src="spring.html" title="春暖花开循环动画" loading="lazy"></iframe></div>
@@ -73,10 +82,14 @@ dialog iframe{display:none;border:0;width:100%;height:100%}dialog.canvas-view if
 <article><div class="frame season-frame" style="--season-bg:#b9dced"><img src="winter-preview.webp" alt="" loading="lazy" width="512" height="512"><iframe class="season-player" data-src="winter.html" title="冬日松语循环动画" loading="lazy"></iframe></div>
 <div class="row"><h3>冬日松语</h3><div class="right">循环动效<button class="more" data-canvas="winter" aria-label="放大冬日松语"><svg><use href="#expand"/></svg></button></div></div></article>
 </div></section>
+<section class="season-section" aria-labelledby="holiday-title"><div class="title"><h2 id="holiday-title">圣诞主题</h2><p>节日营销 · 动态海报</p></div><div class="gallery">
+<article class=""><div class="frame poster-frame"><video class="new-motion-video" id="christmas-blue" aria-label="圣诞惊喜" data-src="christmas-blue.mp4" poster="christmas-blue-preview.webp" playsinline muted loop preload="none"></video></div>
+<div class="row"><h3>圣诞惊喜</h3><div class="right">12 秒循环<button class="more" data-video="christmas-blue" aria-label="放大圣诞惊喜"><svg><use href="#expand"/></svg></button></div></div></article><article class=""><div class="frame poster-frame"><video class="new-motion-video" id="christmas-pink" aria-label="毛孩子的圣诞礼物" data-src="christmas-pink.mp4" poster="christmas-pink-preview.webp" playsinline muted loop preload="none"></video></div>
+<div class="row"><h3>毛孩子的圣诞礼物</h3><div class="right">12 秒循环<button class="more" data-video="christmas-pink" aria-label="放大毛孩子的圣诞礼物"><svg><use href="#expand"/></svg></button></div></div></article></div></section>
 <footer><span>Motion Room</span><span>动效作品选集</span></footer></main>
 <dialog aria-label="作品放大播放"><button id="close" aria-label="关闭">×</button><video playsinline controls loop muted></video><iframe title="放大动态插画"></iframe></dialog>
 <script>
-const $=q=>document.querySelector(q),vids=Array.from(document.querySelectorAll('main video')),scr=$('#screen'),toggle=$('#toggle'),dialog=$('dialog'),big=$('dialog video');
+const $=q=>document.querySelector(q),vids=Array.from(document.querySelectorAll('main video')),lazyVideos=vids.filter(v=>v.dataset.src),visibleVideos=new Set(),scr=$('#screen'),toggle=$('#toggle'),dialog=$('dialog'),big=$('dialog video');
 const seasonPlayers=Array.from(document.querySelectorAll('.season-player')),bigCanvas=dialog.querySelector('iframe'),inView=new Set();let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,source,selected=-1;
 const names=['YAY!','RETRY','FOCUS','GO!','NICE!'],colors=['#653514','#682039','#6d2214','#153661','#0d5141'];
 const choices=names.map((name,i)=>{
@@ -90,14 +103,21 @@ function render(){
 seasonPlayers.forEach(v=>setCanvasState(v));
 
 toggle.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M5 2l13 8-13 8z')+'"/></svg>'+(playing?'全部暂停':'全部播放');
-vids.forEach(v=>{if(playing){v.play().catch(e=>{if(e.name==='NotAllowedError'&&playing){playing=false;render()}})}else v.pause()})}
+vids.forEach(syncVideo)}
+function syncVideo(v){
+const active=playing&&!dialog.open&&(!v.dataset.src||visibleVideos.has(v));
+if(active){if(v.dataset.src&&!v.hasAttribute('src'))v.src=v.dataset.src;v.play().catch(e=>{if(e.name==='NotAllowedError'&&playing){playing=false;render()}})}
+else v.pause()
+}
+const videoObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visibleVideos.add(e.target);else visibleVideos.delete(e.target);syncVideo(e.target)}},{threshold:.12});
+lazyVideos.forEach(v=>videoObserver.observe(v));
 toggle.onclick=()=>{playing=!playing;render()};
 document.querySelectorAll('.more[data-video]').forEach(btn=>btn.onclick=()=>{
-source=$('#'+btn.dataset.video);vids.forEach(v=>v.pause());big.src=source.src;big.poster=source.poster;big.currentTime=source.currentTime;dialog.showModal();seasonPlayers.forEach(setCanvasState);document.body.style.overflow='hidden';big.play().catch(()=>{})});
+source=$('#'+btn.dataset.video);vids.forEach(v=>v.pause());big.src=source.getAttribute('src')||source.dataset.src;big.poster=source.poster;big.currentTime=source.currentTime;dialog.showModal();seasonPlayers.forEach(setCanvasState);document.body.style.overflow='hidden';big.play().catch(()=>{})});
 function setCanvasState(frame){if(frame.hasAttribute('src'))frame.contentWindow?.postMessage({type:'motion-room-state',play:playing&&inView.has(frame)&&!dialog.open},location.origin)}
 const seasonObserver=new IntersectionObserver(entries=>{for(const ent of entries){const frame=ent.target;if(ent.isIntersecting){inView.add(frame);if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}else inView.delete(frame);setCanvasState(frame)}},{threshold:.12});
 seasonPlayers.forEach(frame=>{frame.addEventListener('load',()=>{if(!frame.hasAttribute('src'))return;frame.classList.add('ready');setCanvasState(frame)});seasonObserver.observe(frame)});
 document.querySelectorAll('[data-canvas]').forEach(btn=>btn.onclick=()=>{source=null;vids.forEach(v=>v.pause());dialog.classList.add('canvas-view');dialog.showModal();document.body.style.overflow='hidden';seasonPlayers.forEach(setCanvasState);bigCanvas.src=btn.dataset.canvas+'.html';});
-$('#close').onclick=()=>dialog.close();dialog.onclose=()=>{document.body.style.overflow='';big.pause();if(source)source.currentTime=big.currentTime;bigCanvas.removeAttribute('src');dialog.classList.remove('canvas-view');render()};render();
+$('#close').onclick=()=>dialog.close();dialog.onclose=()=>{document.body.style.overflow='';big.pause();if(source&&source.hasAttribute('src'))source.currentTime=big.currentTime;big.removeAttribute('src');big.load();bigCanvas.removeAttribute('src');dialog.classList.remove('canvas-view');render()};render();
 </script>
 </body></html>

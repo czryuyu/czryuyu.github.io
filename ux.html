@@ -492,6 +492,18 @@ main:focus { outline: none; }
  .direction-art { height: 280px; }
  .home-signoff { align-items: start; flex-direction: column; gap: 12px; }
 }
+@media (max-width: 480px) {
+  body:not(.portfolio-home) .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 0;
+    justify-items: start;
+    font-size: 13px;
+  }
+  body:not(.portfolio-home) .site-header nav a { white-space: nowrap; }
+  .collection-intro h1 { text-wrap: balance; }
+}
 @media (max-width: 760px) {
  .identity small { display: none; }
  .identity-photo { width: 32px; height: 32px; }

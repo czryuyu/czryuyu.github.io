@@ -8,5 +8,18 @@
 /* Opening and contents inherit the dictionary-pen case components. */
 .hebei-case-content{color:var(--ink)}.hebei-case-content .hb-document{max-width:none;margin:0;padding:0;color:#243e48}.hebei-case-content .hb-cover{margin:0}.hebei-case-content .hb-end{width:var(--case-wide);margin:auto}.hebei-case-content .hb-explorer{grid-template-columns:210px minmax(0,1fr);gap:32px}@media(max-width:800px){.hebei-case-content .hb-explorer{grid-template-columns:1fr}}
 
-.hb-end button{margin-top:26px;background:#243e48;color:#fff;border:0;border-radius:50px;padding:13px 25px;font-size:14px;cursor:pointer}
+.hb-cover img { display: block; width: 100%; height: auto; }
+.hebei-case-content .case-header > p:not(.eyebrow) { color: var(--muted); line-height: 1.75; }
+.hb-lead-action, .hb-end button {
+  background: #243e48;
+  color: #fff;
+  border: 0;
+  border-radius: 50px;
+  padding: 13px 25px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.hb-lead-action { min-height: 44px; margin-top: 20px; }
+.hb-lead-action:hover, .hb-end button:hover { background: #325661; }
+.hb-end button { margin-top: 26px; }
 

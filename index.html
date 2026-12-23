@@ -1682,30 +1682,32 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
 }
 
 
-/* Motion Room entry, independent of the gallery and its media loading. */
-.site-header nav .motion-entry { color: #7433d3; white-space: nowrap; }
-.site-header nav .motion-entry:hover { text-decoration: underline; text-underline-offset: 5px; }
-@media (max-width: 600px) {
-  .portfolio-home .site-header nav { gap: clamp(7px, 2.1vw, 12px); }
-  .portfolio-home .site-header nav :is(a,button) { white-space: nowrap; font-size: 13px; }
-}
-@media (max-width: 350px) {
-  .portfolio-home .site-header { padding-inline: 16px; gap: 6px; }
-  .portfolio-home .site-header .identity { gap: 6px; }
-  .portfolio-home .site-header nav { gap: 7px; }
-}
-
 .portfolio-case-start body > :is(header,main:not(#case-page,#case-preview),footer){display:none}
 #case-loading-hint:not([hidden]){position:fixed;inset:auto 1rem 1rem auto;z-index:10000;max-width:calc(100% - 2rem);padding:.75rem 1rem;border-radius:12px;background:#fff;color:#30313b;border:1px solid #e6e0ee;font-size:14px}
 #case-loading-hint button{margin-left:.5rem}
 </style>
+
+<style id="motion-portfolio-css">
+.site-header nav .motion-entry { color:#7433d3; white-space:nowrap; }
+.site-header nav .motion-entry:hover { text-decoration:underline; text-underline-offset:5px; }
+@media(max-width:600px){.portfolio-home .site-header nav{gap:clamp(7px,2.1vw,12px)}.portfolio-home .site-header nav :is(a,button){white-space:nowrap;font-size:13px}}
+@media(max-width:350px){.portfolio-home .site-header{padding-inline:16px;gap:6px}.portfolio-home .site-header .identity{gap:6px}.portfolio-home .site-header nav{gap:7px}}
+#motion-portfolio-dialog {position:fixed;inset:0;box-sizing:border-box;border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#f7f7f5;overflow:hidden;z-index:100}
+#motion-portfolio-dialog[open] {display:flex;flex-direction:column}
+#motion-portfolio-dialog::backdrop{background:#f7f7f5}
+.motion-portfolio-bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));border-bottom:1px solid #e0dce6;background:#fff;color:#272331;font-size:13px;min-height:44px}
+.motion-portfolio-bar button{font:inherit;color:#7433d3;background:none;border:0;padding:8px 0;min-height:36px;cursor:pointer}
+.motion-portfolio-bar span{color:#797181;letter-spacing:.08em;font-size:11px}
+#motion-portfolio-frame{display:block;border:0;flex:1 1 auto;min-height:0;width:100%;background:#f7f7f5}
+</style>
+
 </head>
 <body data-page="home" class="portfolio-home">
 <a class="skip-link" href="#work">跳到精选作品</a>
 <div class="flower-layer landing-flower-layer" aria-hidden="true"></div>
 <header class="site-header">
   <a class="identity" href="#home" aria-label="陈贞如，返回首页"><span class="site-monogram" aria-hidden="true">zr.</span><span>陈贞如<small lang="en">PRODUCT &amp; UX DESIGN</small></span></a>
-  <nav aria-label="主导航"><a href="#work">作品</a><a class="motion-entry" href="/motion/" aria-label="动效作品"><span>动效<span class="motion-entry-long">作品</span></span></a><button type="button" data-profile-open>关于我</button><a href="#contact">联系</a></nav>
+  <nav aria-label="主导航"><a href="#work">作品</a><a class="motion-entry" href="#motion">动效作品</a><button type="button" data-profile-open>关于我</button><a href="#contact">联系</a></nav>
 </header>
 <main id="main-content">
   <section class="home-hero bloom-zone" id="home" aria-labelledby="home-title">
@@ -1739,5 +1741,20 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
   <dialog id="image-dialog" aria-labelledby="image-title"><div class="image-toolbar"><span id="image-title">作品图片</span><div><button type="button" id="zoom-out" aria-label="缩小图片">−</button><button type="button" id="zoom-reset">100%</button><button type="button" id="zoom-in" aria-label="放大图片">＋</button><button type="button" id="close-image" aria-label="关闭图片">关闭 ×</button></div></div><div class="image-stage"><img id="large-image" alt="" draggable="false"></div><div class="image-bottom"><button type="button" id="previous-image">上一张</button><p id="image-caption"></p><button type="button" id="next-image">下一张</button></div></dialog>
 <div hidden id="case-loading-hint" role="status"><span></span><button type="button" hidden>重试</button></div>
 <template id="gen2-first-view"><main id="case-preview" aria-labelledby="case-preview-title"><div class="case-toolbar"><a href="./#work">返回作品展廊</a><span>二代词典笔</span></div><div id="case-preview-content"><article class="gen2-case"><div class="g2-opening"><header class="case-header g2-hero"><p class="eyebrow">CASE 02 / LEARNING HARDWARE</p><h1 id="case-preview-title" tabindex="-1">二代词典笔<br>让学习，<em>更进一步。</em></h1><p>从 Android 迁移到 Linux，功能和设备条件同时变化，需要重新组织学习路径。</p><div class="case-contribution-block"><p class="case-contribution-label" lang="en">MY CONTRIBUTION</p><dl class="case-contribution" aria-label="我的项目贡献"><div><dt>我负责</dt><dd>重构设备端信息架构，负责 UI 与交互设计，协同研发做实机验证。</dd></div><div><dt>关键决策</dt><dd>功能从 9 项增至 14 项后，按查词、词汇学习和听力重组入口，明确触屏与 Home 键的分工。</dd></div><div><dt>实机验证</dt><dd>记录扫描识别异常及触发条件，跟进研发处理，在新版复测多音字、俗语和地名等场景。</dd></div></dl></div><a class="g2-explore" href="?project=dictionary-gen2&amp;chapter=background">探索这次升级 <span>↓</span></a><span class="g2-hero-index">GEN 01 <i>→</i> GEN 02</span></header><div class="g2-product-overview" data-g2-product=""><img width="596" height="640" fetchpriority="high" decoding="async" class="" src="assets/perf124/gen2-lead.webp" alt="二代词典笔正面与背面原始产品图" draggable="false"><span class="g2-product-note">更清晰的显示<br>更丰富的学习可能</span><span class="g2-product-tag">LINUX / GEN 02</span></div></div></article></div></main></template><script>(()=>{if(!document.querySelector("#gen2-early-css"))return;const view=document.querySelector("#gen2-first-view").content.cloneNode(true);document.querySelector("#case-dialog").before(view);})();</script>
+
+<dialog id="motion-portfolio-dialog" aria-label="动效作品选集">
+  <div class="motion-portfolio-bar"><button id="motion-portfolio-back" type="button" aria-label="返回作品集">‹ 返回作品集</button><span>MOTION ROOM / 动效作品</span></div>
+  <iframe id="motion-portfolio-frame" title="动效作品选集" allow="autoplay; fullscreen" loading="eager"></iframe>
+</dialog>
+<script>
+(()=>{const dialog=document.getElementById('motion-portfolio-dialog'),entry=document.querySelector('.motion-entry'),back=document.getElementById('motion-portfolio-back');let frame=document.getElementById('motion-portfolio-frame'),previous=location.hash==='#motion'?'#home':location.hash,previousOverflow='',returnFocus=false;
+function openMotion(){if(dialog.open)return;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const nextFrame=frame.cloneNode(false);nextFrame.src='./motion/index.html';frame.replaceWith(nextFrame);frame=nextFrame;dialog.showModal();back.focus({preventScroll:true})}
+function closeMotion(){if(!dialog.open)return;dialog.close();const blankFrame=frame.cloneNode(false);blankFrame.removeAttribute('src');frame.replaceWith(blankFrame);frame=blankFrame;document.body.style.overflow=previousOverflow;if(returnFocus){entry.focus({preventScroll:true});returnFocus=false}}
+function syncMotion(){if(location.hash==='#motion'&&!new URLSearchParams(location.search).has('project'))openMotion();else closeMotion()}
+function backToGallery(){if(location.hash==='#motion')history.replaceState(history.state,'',location.pathname+location.search+(previous||'#home'));closeMotion()}
+entry.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(location.hash!=='#motion'){previous=location.hash;returnFocus=true;history.pushState(history.state,'',location.pathname+location.search+'#motion')}syncMotion()});
+back.addEventListener('click',backToGallery);dialog.addEventListener('cancel',e=>{e.preventDefault();backToGallery()});window.addEventListener('popstate',syncMotion);window.addEventListener('hashchange',syncMotion);syncMotion()})();
+</script>
+
 </body>
 </html>

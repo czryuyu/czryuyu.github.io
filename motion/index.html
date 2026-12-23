@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f7f5">
+<title>动效作品选集 · Motion Room</title>
+<meta name="description" content="Power Pop! 动态海报与五款小屏开机动画">
+<link rel="icon" href="m0.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#18181a;font:16px/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(94%,1150px,max(820px,124svh));padding:0 14px 42px}
+header,.row,footer,button,.brand,.right{display:flex;align-items:center}header,.row,footer{justify-content:space-between}header{padding:24px 0 22px;border-bottom:1px solid #d7d7d6}
+.brand{gap:10px}.mark{width:41px;height:32px;color:#623ef8}h1,h2,h3,p{margin:0}h1{font-weight:900;font-size:clamp(22px,2vw,30px);letter-spacing:-1.4px;line-height:1.15}header span{font-size:14px;border-left:1px solid #ccc;padding-left:14px;margin-left:6px;color:#515158}
+button{cursor:pointer;justify-content:center;font:inherit;color:inherit;background:none;border:none;padding:0;gap:7px}button:focus-visible{outline:3px solid #957dfa;outline-offset:3px}
+#toggle{font-weight:600;font-size:14px;min-width:98px;height:40px;background:#1d1c20;border-radius:24px;color:white;padding:0 17px}
+#toggle:hover{background:#5238ec}svg{width:18px;height:18px;fill:currentColor}
+.title{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;padding:23px 0 19px}
+h2{font-size:clamp(34px,3.1vw,48px);letter-spacing:-2.5px;line-height:1;font-weight:900}p{color:#58585f;letter-spacing:.02em}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}article{min-width:0}
+.frame{aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;background:#efebfe;isolation:isolate}
+video{display:block;width:100%;height:100%;object-fit:contain}
+.screen{background:#121214;color:#f6f6f7;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.screen:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,var(--glow,#512b18),transparent 65%);opacity:.67;z-index:-1}
+.hud{position:absolute;left:6.5%;right:6.5%;top:5.5%;display:flex;justify-content:space-between;font:600 13px/1.4 Consolas,monospace;letter-spacing:.06em;color:#bcbac3}
+#screen{position:absolute;width:54%;height:54%;top:15%;background:#060609;border-radius:11% / 8%;box-shadow:0 0 0 6px #09090a,0 0 0 8px #404043,0 0 0 9px #080808,0 15px 38px #0006}
+.choices{display:flex;align-items:center;justify-content:space-between;position:absolute;width:85%;bottom:6%}
+.choices button{width:17.8%;aspect-ratio:1;position:relative;border:1px solid #ffffff19;border-radius:23%;background:#ffffff0b;transition:background .2s,transform .2s}
+.choices button:hover{background:#ffffff21;transform:translateY(-3px)}
+.choices button[aria-pressed=true]{background:#ffffff1b;border-color:#fbfaf6}
+.choices img{width:91%;pointer-events:none}
+.row{padding:12px 1px 0;gap:10px}h3{font-size:17px;letter-spacing:-.5px}
+.right{gap:14px;font-size:13px;color:#656569;font-variant-numeric:tabular-nums}
+.more{width:40px;height:40px;border-radius:50%;border:1px solid #d3d3d5;color:#222}.more:hover{background:#e6e4ed}
+footer{margin-top:34px;padding-top:17px;color:#77777e;border-top:1px solid #ddd;font-size:13px;letter-spacing:.04em}
+dialog{background:#09090b;padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none}dialog::backdrop{background:#09090b}dialog video{width:100%;height:100%}
+#close{position:absolute;top:18px;right:18px;color:white;background:#1d1c20de;width:42px;height:42px;border-radius:50%;font-size:26px;z-index:2}
+@media(max-width:740px){main{width:min(100%,540px);padding:0 16px 26px}header{padding:17px 0}header span{display:none}.brand{gap:6px}.mark{width:32px}#toggle{font-size:13px;padding:0 13px;min-width:88px;height:36px}.title{padding:21px 0 16px;gap:7px 14px}p{font-size:14px}.gallery{grid-template-columns:1fr;gap:24px}.row{padding-top:8px}h3{font-size:16px}.frame{border-radius:13px}.hud{font-size:12px}footer{margin-top:24px}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol></svg>
+<main><header>
+<div class="brand"><svg class="mark" viewBox="0 0 46 36" aria-hidden="true"><g transform="skewX(-19)" fill="currentColor"><rect x="11" y="9" width="9" height="24" rx="4.5"/><rect x="22" y="2" width="9" height="32" rx="4.5"/><rect x="33" y="4" width="9" height="23" rx="4.5"/></g></svg><h1>Motion Room</h1><span>动效作品选集</span></div>
+<button id="toggle">播放全部</button>
+</header>
+<section><div class="title"><h2>Power Pop!</h2><p>表情动效系列</p></div>
+<div class="gallery">
+<article><div class="frame"><video id="poster" aria-label="Power Pop 动态海报" src="poster.mp4" poster="poster.jpg" playsinline muted loop preload="auto"></video></div>
+<div class="row"><h3>动态海报</h3><div class="right">10 秒循环<button class="more" data-video="poster" aria-label="放大动态海报"><svg><use href="#expand"/></svg></button></div></div></article>
+<article><div class="frame screen">
+<div class="hud"><span id="mood">YAY!</span><span>240 × 320 PX</span></div>
+<video id="screen" aria-label="小屏开机动效概念演示" src="screen.mp4" poster="screen.jpg" playsinline muted loop preload="auto"></video>
+<div class="choices" aria-label="选择表情"></div>
+</div>
+<div class="row"><h3>小屏开机动效</h3><div class="right">5 款 × 2 秒<button class="more" data-video="screen" aria-label="放大小屏开机动效"><svg><use href="#expand"/></svg></button></div></div></article>
+</div></section>
+<footer><span>Motion Room</span><span>动效作品选集</span></footer></main>
+<dialog aria-label="作品放大播放"><button id="close" aria-label="关闭">×</button><video playsinline controls loop muted></video></dialog>
+<script>
+const $=q=>document.querySelector(q),vids=Array.from(document.querySelectorAll('main video')),scr=$('#screen'),toggle=$('#toggle'),dialog=$('dialog'),big=$('dialog video');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,source,selected=-1;
+const names=['YAY!','RETRY','FOCUS','GO!','NICE!'],colors=['#653514','#682039','#6d2214','#153661','#0d5141'];
+const choices=names.map((name,i)=>{
+const b=document.createElement('button');b.innerHTML='<img src="m'+i+'.webp" alt="">';b.title='重播 · '+name;b.setAttribute('aria-label',b.title);
+b.onclick=()=>{scr.currentTime=i*2;update();playing=true;render()};
+$('.choices').append(b);return b});
+function update(){let i=Math.min(4,Math.floor(scr.currentTime/2));if(selected===i)return;selected=i;choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#mood').textContent=names[i];$('.screen').style.setProperty('--glow',colors[i])}
+function tick(){update();if(!scr.paused)requestAnimationFrame(tick)}
+scr.onplay=tick;scr.onseeked=update;update();
+function render(){
+toggle.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M5 2l13 8-13 8z')+'"/></svg>'+(playing?'全部暂停':'全部播放');
+vids.forEach(v=>{if(playing){v.play().catch(e=>{if(e.name==='NotAllowedError'&&playing){playing=false;render()}})}else v.pause()})}
+toggle.onclick=()=>{playing=!playing;render()};
+document.querySelectorAll('.more').forEach(btn=>btn.onclick=()=>{
+source=$('#'+btn.dataset.video);vids.forEach(v=>v.pause());big.src=source.src;big.poster=source.poster;big.currentTime=source.currentTime;dialog.showModal();document.body.style.overflow='hidden';big.play().catch(()=>{})});
+$('#close').onclick=()=>dialog.close();dialog.onclose=()=>{document.body.style.overflow='';big.pause();source.currentTime=big.currentTime;render()};render();
+</script>
+</body></html>

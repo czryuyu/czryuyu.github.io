@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f7f5">
 <title>动效作品选集 · Motion Room</title>
-<meta name="description" content="Power Pop! 动态海报与五款小屏开机动画">
+<meta name="description" content="Power Pop! 表情动效与四季循环插画">
 <link rel="icon" href="m0.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#18181a;font:16px/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -37,6 +37,16 @@ footer{margin-top:34px;padding-top:17px;color:#77777e;border-top:1px solid #ddd;
 dialog{background:#09090b;padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none}dialog::backdrop{background:#09090b}dialog video{width:100%;height:100%}
 #close{position:absolute;top:18px;right:18px;color:white;background:#1d1c20de;width:42px;height:42px;border-radius:50%;font-size:26px;z-index:2}
 @media(max-width:740px){main{width:min(100%,540px);padding:0 16px 26px}header{padding:17px 0}header span{display:none}.brand{gap:6px}.mark{width:32px}#toggle{font-size:13px;padding:0 13px;min-width:88px;height:36px}.title{padding:21px 0 16px;gap:7px 14px}p{font-size:14px}.gallery{grid-template-columns:1fr;gap:24px}.row{padding-top:8px}h3{font-size:16px}.frame{border-radius:13px}.hud{font-size:12px}footer{margin-top:24px}}
+
+.season-section{margin-top:38px;border-top:1px solid #d7d7d6}
+.season-frame{aspect-ratio:1;background:var(--season-bg);display:grid;place-items:center}
+.season-frame img,.season-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.season-frame iframe{opacity:0;transition:opacity .2s}
+.season-frame iframe.ready{opacity:1}
+.season-frame img{pointer-events:none}
+.season-frame iframe:focus-visible{outline:3px solid #957dfa;outline-offset:-3px}
+dialog iframe{display:none;border:0;width:100%;height:100%}dialog.canvas-view iframe{display:block}dialog.canvas-view video{display:none}
+@media(max-width:740px){.season-section{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -56,11 +66,18 @@ dialog{background:#09090b;padding:0;border:none;width:100vw;height:100dvh;max-wi
 </div>
 <div class="row"><h3>小屏开机动效</h3><div class="right">5 款 × 2 秒<button class="more" data-video="screen" aria-label="放大小屏开机动效"><svg><use href="#expand"/></svg></button></div></div></article>
 </div></section>
+<section class="season-section" aria-labelledby="season-title"><div class="title"><h2 id="season-title">四季动效</h2><p>季节主题 · 循环插画</p></div>
+<div class="gallery">
+<article><div class="frame season-frame" style="--season-bg:#fafbf3"><img src="spring-preview.webp" alt="" loading="lazy" width="512" height="512"><iframe class="season-player" data-src="spring.html" title="春暖花开循环动画" loading="lazy"></iframe></div>
+<div class="row"><h3>春暖花开</h3><div class="right">循环动效<button class="more" data-canvas="spring" aria-label="放大春暖花开"><svg><use href="#expand"/></svg></button></div></div></article>
+<article><div class="frame season-frame" style="--season-bg:#b9dced"><img src="winter-preview.webp" alt="" loading="lazy" width="512" height="512"><iframe class="season-player" data-src="winter.html" title="冬日松语循环动画" loading="lazy"></iframe></div>
+<div class="row"><h3>冬日松语</h3><div class="right">循环动效<button class="more" data-canvas="winter" aria-label="放大冬日松语"><svg><use href="#expand"/></svg></button></div></div></article>
+</div></section>
 <footer><span>Motion Room</span><span>动效作品选集</span></footer></main>
-<dialog aria-label="作品放大播放"><button id="close" aria-label="关闭">×</button><video playsinline controls loop muted></video></dialog>
+<dialog aria-label="作品放大播放"><button id="close" aria-label="关闭">×</button><video playsinline controls loop muted></video><iframe title="放大动态插画"></iframe></dialog>
 <script>
 const $=q=>document.querySelector(q),vids=Array.from(document.querySelectorAll('main video')),scr=$('#screen'),toggle=$('#toggle'),dialog=$('dialog'),big=$('dialog video');
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,source,selected=-1;
+const seasonPlayers=Array.from(document.querySelectorAll('.season-player')),bigCanvas=dialog.querySelector('iframe'),inView=new Set();let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,source,selected=-1;
 const names=['YAY!','RETRY','FOCUS','GO!','NICE!'],colors=['#653514','#682039','#6d2214','#153661','#0d5141'];
 const choices=names.map((name,i)=>{
 const b=document.createElement('button');b.innerHTML='<img src="m'+i+'.webp" alt="">';b.title='重播 · '+name;b.setAttribute('aria-label',b.title);
@@ -70,11 +87,17 @@ function update(){let i=Math.min(4,Math.floor(scr.currentTime/2));if(selected===
 function tick(){update();if(!scr.paused)requestAnimationFrame(tick)}
 scr.onplay=tick;scr.onseeked=update;update();
 function render(){
+seasonPlayers.forEach(v=>setCanvasState(v));
+
 toggle.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M5 2l13 8-13 8z')+'"/></svg>'+(playing?'全部暂停':'全部播放');
 vids.forEach(v=>{if(playing){v.play().catch(e=>{if(e.name==='NotAllowedError'&&playing){playing=false;render()}})}else v.pause()})}
 toggle.onclick=()=>{playing=!playing;render()};
-document.querySelectorAll('.more').forEach(btn=>btn.onclick=()=>{
-source=$('#'+btn.dataset.video);vids.forEach(v=>v.pause());big.src=source.src;big.poster=source.poster;big.currentTime=source.currentTime;dialog.showModal();document.body.style.overflow='hidden';big.play().catch(()=>{})});
-$('#close').onclick=()=>dialog.close();dialog.onclose=()=>{document.body.style.overflow='';big.pause();source.currentTime=big.currentTime;render()};render();
+document.querySelectorAll('.more[data-video]').forEach(btn=>btn.onclick=()=>{
+source=$('#'+btn.dataset.video);vids.forEach(v=>v.pause());big.src=source.src;big.poster=source.poster;big.currentTime=source.currentTime;dialog.showModal();seasonPlayers.forEach(setCanvasState);document.body.style.overflow='hidden';big.play().catch(()=>{})});
+function setCanvasState(frame){if(frame.hasAttribute('src'))frame.contentWindow?.postMessage({type:'motion-room-state',play:playing&&inView.has(frame)&&!dialog.open},location.origin)}
+const seasonObserver=new IntersectionObserver(entries=>{for(const ent of entries){const frame=ent.target;if(ent.isIntersecting){inView.add(frame);if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}else inView.delete(frame);setCanvasState(frame)}},{threshold:.12});
+seasonPlayers.forEach(frame=>{frame.addEventListener('load',()=>{if(!frame.hasAttribute('src'))return;frame.classList.add('ready');setCanvasState(frame)});seasonObserver.observe(frame)});
+document.querySelectorAll('[data-canvas]').forEach(btn=>btn.onclick=()=>{source=null;vids.forEach(v=>v.pause());dialog.classList.add('canvas-view');dialog.showModal();document.body.style.overflow='hidden';seasonPlayers.forEach(setCanvasState);bigCanvas.src=btn.dataset.canvas+'.html';});
+$('#close').onclick=()=>dialog.close();dialog.onclose=()=>{document.body.style.overflow='';big.pause();if(source)source.currentTime=big.currentTime;bigCanvas.removeAttribute('src');dialog.classList.remove('canvas-view');render()};render();
 </script>
 </body></html>

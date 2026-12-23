@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春暖花开 · 繁花飘落版</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#fafbf3}
+body{display:grid;place-items:center}
+canvas{display:block;width:min(100vw,100vh);height:min(100vw,100vh);outline:none}
+canvas:focus-visible{outline:2px solid #d99bad;outline-offset:-3px}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="一片樱花花瓣轻轻落下，旋转绽放为五瓣樱花，大小各异的完整樱花从上而下覆盖画面，再落去并恢复单瓣的循环动效" tabindex="0"></canvas>
+<script>
+/* 原创动画，全部为实时绘制；无外部资源，点击暂停，R 键重播。 */
+const canvas=document.getElementById('scene'),g=canvas.getContext('2d',{alpha:false});
+let D=15;const W=640,CX=320,CY=328,BG='#fafbf3';
+const fills=['#ffe1e8','#fff5ef','#f8b9ce','#ffd0dd','#fce9eb','#faacc6'];
+const inner=['#f6b7c9','#fad9de','#e891b3','#f4acc2','#f7c6d1','#e98bae'];
+const lines=['#dc94aa','#dca3ac','#d482a1','#db8eaa','#df9cad','#cf7c9c'];
+const greens=['#a8ce70','#83b963','#c6df83','#9fc58b'];
+const Q=x=>Math.max(0,Math.min(1,x)), E=t=>{t=Q(t);return t*t*(3-2*t)}, O=t=>1-Math.pow(1-Q(t),3),M=(a,b,t)=>a+(b-a)*t;
+const petal=new Path2D();petal.moveTo(0,0);petal.bezierCurveTo(-19,-11,-43,-43,-44,-65);petal.bezierCurveTo(-48,-88,-35,-100,-18,-101);petal.bezierCurveTo(-8,-101,-3,-96,0,-91);petal.bezierCurveTo(4,-96,12,-100,24,-97);petal.bezierCurveTo(43,-92,48,-76,43,-61);petal.bezierCurveTo(37,-39,17,-10,0,0);petal.closePath();
+const shadow=new Path2D();shadow.moveTo(0,0);shadow.bezierCurveTo(-17,-17,-28,-37,-32,-56);shadow.bezierCurveTo(-18,-48,-10,-54,-4,-64);shadow.bezierCurveTo(3,-48,13,-40,29,-47);shadow.bezierCurveTo(20,-22,10,-8,0,0);shadow.closePath();
+const highlight=new Path2D();highlight.moveTo(-31,-68);highlight.bezierCurveTo(-35,-85,-22,-94,-13,-91);highlight.bezierCurveTo(-24,-88,-26,-78,-22,-67);highlight.bezierCurveTo(-26,-61,-30,-64,-31,-68);highlight.closePath();
+const leafpath=new Path2D();leafpath.moveTo(0,0);leafpath.bezierCurveTo(-19,-17,-31,-42,-6,-86);leafpath.bezierCurveTo(5,-75,28,-62,25,-38);leafpath.bezierCurveTo(21,-21,7,-6,0,0);leafpath.closePath();
+const blooms=[{"x":323.50689954031583,"y":171.12500313768396,"s":0.40278415331746648,"a":97.293492638177014,"spawn":3.9829130145194975,"dur":0.99856463913489391,"leave":7.2082306108515244,"leaveDur":1.4590954073328037,"drift":-50.461340234829734,"spin":81.235478609444328,"type":4,"seed":0,"leaves":true},{"x":32.297952394838418,"y":39.327839510202331,"s":0.40878079945630436,"a":301.93042407833525,"spawn":3.5775196400698137,"dur":0.80776876731628156,"leave":7.4181277890712964,"leaveDur":1.4985083024941888,"drift":40.873762201924691,"spin":84.266852752429827,"type":2,"seed":24,"leaves":false},{"x":347.67108466344473,"y":447.0229444503891,"s":0.41373067167295641,"a":269.93382986166228,"spawn":4.5001640200717707,"dur":1.1952765838294341,"leave":6.7729251071678975,"leaveDur":1.3101570354263097,"drift":-55.781857062029587,"spin":28.682881714162846,"type":0,"seed":15,"leaves":false},{"x":162.18492650551951,"y":586.77708179260469,"s":0.41666526351900085,"a":280.71293236720982,"spawn":4.844555223153872,"dur":1.3550504346760226,"leave":6.60223849626921,"leaveDur":1.2980934671117428,"drift":55.501344416058316,"spin":-41.968966979518981,"type":2,"seed":12,"leaves":false},{"x":303.8353445149657,"y":318.67252268487238,"s":0.43842120818720259,"a":167.56078889945559,"spawn":4.1599210205486674,"dur":1.0059465157095007,"leave":7.0984944497358207,"leaveDur":1.6336590422567254,"drift":-14.486716508160683,"spin":64.0194655647592,"type":3,"seed":29,"leaves":false},{"x":579.98179641248737,"y":308.84418422581825,"s":0.45418032274310494,"a":172.73679717105665,"spawn":4.1502316858090262,"dur":0.988480520647534,"leave":7.0493720944347427,"leaveDur":1.6053054154409585,"drift":0.34633260236417129,"spin":105.65223233571845,"type":0,"seed":17,"leaves":false},{"x":77.921693914300619,"y":178.08869897718014,"s":0.48301315982035042,"a":127.67481750234721,"spawn":3.9400173562327048,"dur":1.024571852099293,"leave":7.1794844823899986,"leaveDur":1.4157847199941913,"drift":-72.641661834270536,"spin":-45.5372504217258,"type":4,"seed":20,"leaves":true},{"x":451.69915930004754,"y":469.46192638504408,"s":0.49966988923944067,"a":229.16290651502223,"spawn":4.4843959736696224,"dur":1.2520413547962208,"leave":6.8188321253395934,"leaveDur":1.3873962517303395,"drift":58.958108862376804,"spin":-94.635564798785168,"type":1,"seed":17,"leaves":true},{"x":169.64593967196808,"y":338.14664565778645,"s":0.50267497473520928,"a":298.30002517360265,"spawn":4.3925612401598482,"dur":1.0179956334615252,"leave":6.9869168369306038,"leaveDur":1.2293755682787744,"drift":40.406275075118174,"spin":63.03485843959956,"type":3,"seed":20,"leaves":false},{"x":207.98118077287506,"y":170.62089752108832,"s":0.50939650147659543,"a":175.14004119445573,"spawn":3.8437833603623455,"dur":0.90125599846594118,"leave":7.1739928631611223,"leaveDur":1.6409125803322124,"drift":-70.165339629242823,"spin":91.552423313982985,"type":4,"seed":24,"leaves":false},{"x":592.95323256936535,"y":50.4491017528107,"s":0.52282449429986277,"a":200.73021236841109,"spawn":3.563082996946449,"dur":0.95349556872856722,"leave":7.317125073973556,"leaveDur":1.3491036365968658,"drift":-41.724037286696969,"spin":-30.751799391932693,"type":5,"seed":7,"leaves":false},{"x":450.42680109288858,"y":42.988316217897605,"s":0.52773300808283174,"a":304.61543935566,"spawn":3.5221970142339751,"dur":0.941478175714762,"leave":7.280164579610795,"leaveDur":1.6492291276851803,"drift":-21.00607288116872,"spin":106.10424659964826,"type":4,"seed":1,"leaves":true},{"x":454.93103611861869,"y":576.12842414440979,"s":0.54809470015954909,"a":97.1296971743599,"spawn":5.0054632052845678,"dur":1.2343142960214033,"leave":6.7487227629337747,"leaveDur":1.2881041037794687,"drift":74.0307213338235,"spin":-23.131702324902506,"type":3,"seed":8,"leaves":true},{"x":452.54049092439959,"y":186.27578930523049,"s":0.55144686795372833,"a":243.06959968203194,"spawn":3.82492297207562,"dur":1.0251606182969792,"leave":7.2546686493808288,"leaveDur":1.331662524860195,"drift":-34.775479489367214,"spin":-55.596457964552783,"type":5,"seed":22,"leaves":false},{"x":195.02642255533786,"y":28.138216725614953,"s":0.55748300436766962,"a":46.383755172781534,"spawn":3.5837496727968974,"dur":0.89175881936120693,"leave":7.395178297451344,"leaveDur":1.3014527416794806,"drift":4.2904030179094548,"spin":46.848164543904431,"type":1,"seed":12,"leaves":false},{"x":69.995820508103733,"y":602.99448246182612,"s":0.56692682527328231,"a":355.86496459127636,"spawn":5.05968906126055,"dur":1.3265799643641158,"leave":6.6356723355434877,"leaveDur":1.4320524122249578,"drift":-13.074811516830152,"spin":81.013092105748626,"type":3,"seed":29,"leaves":false},{"x":438.83913477712269,"y":309.77194109362176,"s":0.580814445736266,"a":271.89899706835814,"spawn":4.3137257595519944,"dur":1.0897106402693861,"leave":6.92941836691839,"leaveDur":1.5488559542823843,"drift":-33.182059206618959,"spin":14.516554123031227,"type":4,"seed":21,"leaves":false},{"x":191.79447327521373,"y":456.68674462739693,"s":0.584154575329346,"a":329.3423893346183,"spawn":4.6874301542159342,"dur":1.1799209661343626,"leave":6.8927809893819791,"leaveDur":1.5994954809264723,"drift":20.268496023616052,"spin":31.079082796852589,"type":4,"seed":27,"leaves":false},{"x":38.956364511259068,"y":301.60886393748638,"s":0.58461853292985755,"a":113.38746171136734,"spawn":4.1352438558667757,"dur":1.123417345273561,"leave":7.0210754754547144,"leaveDur":1.2990466879862577,"drift":-70.934501807640544,"spin":85.584233848184454,"type":2,"seed":11,"leaves":false},{"x":566.8609469641749,"y":605.13041080959624,"s":0.59352922090959237,"a":27.08853912869866,"spawn":4.9585935510882839,"dur":1.2242109841993187,"leave":6.6736475113504667,"leaveDur":1.251403818908801,"drift":9.24425576312666,"spin":47.227554999863514,"type":4,"seed":14,"leaves":false},{"x":297.24512861051835,"y":596.52303981712225,"s":0.60379205554900328,"a":339.33147835514109,"spawn":4.88925932961374,"dur":1.2768574947629596,"leave":6.6886909131843142,"leaveDur":1.2201953341999068,"drift":50.283506945838923,"spin":32.85881408623365,"type":5,"seed":26,"leaves":true},{"x":68.68856828016628,"y":453.44601471556632,"s":0.60426964583074194,"a":277.76262951910616,"spawn":4.481277710426073,"dur":1.2350163466971866,"leave":6.9253749823967663,"leaveDur":1.1853148318106843,"drift":47.418428793278736,"spin":-57.804837752042729,"type":2,"seed":29,"leaves":false},{"x":332.98454715147824,"y":46.846715134962793,"s":0.61611610264336514,"a":181.45537356913803,"spawn":3.6672126865573058,"dur":0.95093297108786434,"leave":7.3265550202480192,"leaveDur":1.3055207043725627,"drift":-17.539305359841933,"spin":-57.326677351876477,"type":5,"seed":18,"leaves":false},{"x":615.46392140768648,"y":468.90287241987085,"s":0.616743786324162,"a":263.90443018819411,"spawn":4.6973761379760841,"dur":1.2999330664029309,"leave":6.9021683573819228,"leaveDur":1.5031746986523151,"drift":-70.105868424338226,"spin":5.9495632890377124,"type":5,"seed":1,"leaves":false},{"x":621.03704600014589,"y":196.94497140960067,"s":0.66052942334698961,"a":181.24556548020132,"spawn":3.9043498721820682,"dur":0.99935806569051,"leave":7.160000392188973,"leaveDur":1.2189792394074515,"drift":9.22806155366267,"spin":-41.09598137954994,"type":2,"seed":23,"leaves":true},{"x":478,"y":126,"s":0.77,"a":323.92215201813832,"spawn":3.7334260217606152,"dur":0.92843749999999992,"leave":7.2864375,"leaveDur":1.4317745085581088,"drift":65.654074845674472,"spin":43.423682611167294,"type":3,"seed":23,"leaves":true},{"x":112,"y":506,"s":0.81,"a":41.064100526768762,"spawn":4.7883034441889576,"dur":1.2253125,"leave":6.8233125,"leaveDur":1.3865524541430887,"drift":-34.639491599350933,"spin":41.191448616418711,"type":1,"seed":15,"leaves":true},{"x":106,"y":121,"s":0.84,"a":44.660012929076338,"spawn":3.7558567275917216,"dur":0.92453124999999992,"leave":7.29253125,"leaveDur":1.542438612208906,"drift":-41.867186115992808,"spin":59.543026033576126,"type":1,"seed":8,"leaves":true},{"x":532,"y":484,"s":0.85,"a":266.04935149943896,"spawn":4.6616754725968,"dur":1.208125,"leave":6.850125,"leaveDur":1.6105176431548398,"drift":-26.634141652208818,"spin":97.497402130392118,"type":3,"seed":2,"leaves":true},{"x":319,"y":315,"s":0.91,"a":116.151480114158,"spawn":4.23835808015956,"dur":1.07609375,"leave":7.0560937500000005,"leaveDur":1.5896163279514837,"drift":8.3465950648982954,"spin":-80.337830064975577,"type":2,"seed":11,"leaves":true}];
+const simpleShape=new Path2D();
+{ const angles=[-36,-26,-17,-7,0,7,17,26], radii=[49,75,92,96,89,96,92,75], pts=[];
+for(let p=0;p<5;p++)for(let i=0;i<angles.length;i++){let a=(72*p+angles[i])*Math.PI/180;pts.push([Math.sin(a)*radii[i],-Math.cos(a)*radii[i]])}
+simpleShape.moveTo(...pts[0]);for(let i=0;i<pts.length;i++){let prev=pts[(i+pts.length-1)%pts.length],a=pts[i],b=pts[(i+1)%pts.length],next=pts[(i+2)%pts.length];simpleShape.bezierCurveTo(a[0]+(b[0]-prev[0])/6,a[1]+(b[1]-prev[1])/6,b[0]-(next[0]-a[0])/6,b[1]-(next[1]-a[1])/6,b[0],b[1])}simpleShape.closePath(); }
+const accents=[[338,119,205,.46],[572,241,230,.52],[52,309,34,.50],[232,398,121,.45],[432,462,226,.49],[177,585,336,.50],[479,590,43,.45]];
+function fill(path,color,a){g.globalAlpha=a;g.fillStyle=color;g.fill(path);}
+function line(path,color,a,w){g.globalAlpha=a;g.strokeStyle=color;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke(path);}
+function leaf(x,y,a,s,op,theme){
+ if(op<.01||s<.015)return;g.save();g.translate(x,y);g.rotate(a*Math.PI/180);g.scale(s,s);
+ fill(leafpath,greens[theme],op);line(leafpath,'#719e56',op*.85,1.3);
+ let path=new Path2D();path.moveTo(0,-5);path.bezierCurveTo(4,-28,5,-49,-5,-77);line(path,'#719e56',op*.85,1.3);
+ path=new Path2D();path.moveTo(-2,-12);path.bezierCurveTo(-9,-32,-8,-48,-7,-58);line(path,'#e5edb7',op*.75,1.5);g.restore();
+}
+function leafAround(x,y,a,s,op,theme){let r=a*Math.PI/180;leaf(x+Math.sin(r)*s*46,y-Math.cos(r)*s*46,a,s*1.02,op,theme)}
+function drawPetal(x,y,a,s,op,theme,v=0,detailed=true){
+ if(op<.012||s<.02)return;g.save();g.translate(x,y);g.rotate(a*Math.PI/180);g.scale(s*(1+.018*Math.sin(v*2.3)),s);
+ fill(petal,fills[theme],op);fill(shadow,inner[theme],op*.25);fill(highlight,'#fffaf6',op*.33);line(petal,lines[theme],op*.83,1.45);
+ if(detailed){let p=new Path2D();p.moveTo(0,-6);p.bezierCurveTo(-4,-22,-9,-43,-8,-62);p.moveTo(3,-9);p.bezierCurveTo(13,-23,20,-39,19,-48);p.moveTo(-3,-10);p.bezierCurveTo(-13,-24,-18,-31,-22,-38);line(p,lines[theme],op*.42,.92);}
+ g.restore();
+}
+function disc(x,y,r,color,a){g.globalAlpha=a;g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function center(x,y,s,op,rot,seed){
+ if(op<.01)return;g.save();g.translate(x,y);g.scale(s,s);g.rotate(rot*Math.PI/180);disc(0,0,7,'#ffe5a5',op*.85);
+ for(let i=0;i<12;i++){let a=(i*30+Math.sin(seed+i)*7)*Math.PI/180,rad=11+(Math.sin(i*2.12+seed)+1)*4,ex=Math.cos(a)*rad,ey=Math.sin(a)*rad;
+   let p=new Path2D();p.moveTo(0,0);p.lineTo(ex,ey);line(p,'#dba758',op*.88,1.15);disc(ex,ey,1.9,'#eccb69',op)}
+ disc(0,0,4,'#fff3cc',op);g.restore();
+}
+function flower(x,y,a,s,op,theme,seed,leaves,detail=true){
+ if(op<.01)return;
+ if(leaves){leafAround(x,y,a+54,s,op,seed%4);leafAround(x,y,a+212,s*.92,op,(seed+2)%4)}
+ for(let i=4;i>=0;i--)drawPetal(x,y,a+i*72+Math.sin(seed+i)*1.9,s*(1+Math.sin(seed+i*2)*.045),op,theme,seed+i,detail);
+ center(x,y,s,op,a,seed);
+}
+function simpleFlower(x,y,a,s,op,theme,seed,leaves){
+ if(op<.015)return;
+ if(leaves)leafAround(x,y,a+54,s*.86,op,seed%4);
+ g.save();g.translate(x,y);g.rotate(a*Math.PI/180);g.scale(s,s);
+ fill(simpleShape,fills[theme],op);line(simpleShape,lines[theme],op*.58,1.65);disc(0,0,5,'#ffe5a5',op);
+ for(let i=0;i<5;i++){let q=i*72*Math.PI/180;disc(Math.sin(q)*10,-Math.cos(q)*10,1.8,'#dba758',op*.85)}
+ g.restore();
+}
+/* A visible genealogy: every secondary blossom begins at the exact position of its parent.
+   Playback of this same motion in reverse keeps the disappearance physically connected. */
+const FIRST=3.45;
+const root=blooms.reduce((a,b)=>((b.x-CX)**2+(b.y-48)**2 < (a.x-CX)**2+(a.y-48)**2)?b:a);
+const groups=[[],[],[],[],[]];
+for(const b of blooms){if(b===root)continue;groups[b.y<100?0:b.y<240?1:b.y<400?2:b.y<535?3:4].push(b)}
+const nodes=[];
+const rowNodes=[[],[],[],[],[]];
+function position(b,v){
+ const q=Q((v-b.start)/b.duration),e=E(q),arc=Math.sin(q*Math.PI),side=b.side||0;
+ return [M(b.ox,b.x,e)+arc*side,M(b.oy,b.y,e)-arc*b.arch,M(b.startAngle,b.a,e)+arc*b.tumble,
+   b.s*M(.06,1,O(q)),E(q/.18)];
+}
+function add(b,parent,start,duration,row,i){
+ let o=parent?position(parent,start):[CX,CY,0,1,1];
+ let node={...b,start,duration,ox:o[0],oy:o[1],startAngle:o[2],row,side:(b.drift||0)*.24,arch:parent?18+row*2:13,tumble:(i%2===0?20:-20),parent};
+ if(!parent)node.type=0; // the first clone inherits the pink palette of the detailed protagonist
+ nodes.push(node);rowNodes[row].push(node);return node;
+}
+const first=add(root,null,FIRST,.92,0,0);
+groups[0].sort((a,b)=>Math.abs(a.x-root.x)-Math.abs(b.x-root.x));
+groups[0].forEach((b,i)=>{
+ const start=4.06+i*.13;
+ const parent=rowNodes[0].reduce((a,n)=>Math.abs(n.x-b.x)+((n.start+n.duration>start)?20:0)<Math.abs(a.x-b.x)+((a.start+a.duration>start)?20:0)?n:a,first);
+ add(b,parent,start,.72+(i%3)*.055,0,i+1);
+});
+for(let row=1;row<5;row++){
+ groups[row].sort((a,b)=>a.x-b.x);
+ groups[row].forEach((b,i)=>{
+  const start=[0,4.54,5.10,5.66,6.22][row]+i*.075;
+  const prior=rowNodes[row-1];
+  const parent=prior.reduce((a,n)=>Math.abs(n.x-b.x)<Math.abs(a.x-b.x)?n:a,prior[0]||first);
+  add(b,parent,start,.70+(i%3)*.075,row,i);
+ });
+}
+const forwardEnd=Math.max(...nodes.map(n=>n.start+n.duration))+.12;
+const dropStart=forwardEnd+.55;
+const survivor=nodes.reduce((a,b)=>(Math.hypot(b.x-CX,b.y-CY)+(1-b.s)*120 < Math.hypot(a.x-CX,a.y-CY)+(1-a.s)*120)?b:a);
+survivor.a=((survivor.a%72)+72)%72;survivor.type=0;
+for(let i=0;i<nodes.length;i++){
+ const n=nodes[i];
+ n.fallStart=dropStart+(1-Q(n.y/640))*.82+(i%5)*.045;
+ n.fallDuration=1.45+(1-Q(n.y/640))*.52+(i%4)*.09;
+}
+const fieldEnd=Math.max(...nodes.filter(n=>n!==survivor).map(n=>n.fallStart+n.fallDuration))+.08;
+const recoverStart=fieldEnd+.38,recoverEnd=recoverStart+.66;
+const mainFallEnd=recoverEnd+.76,splitEnd=mainFallEnd+1.35;
+D=splitEnd+1.46;
+const ordered=[...nodes].sort((a,b)=>a.s-b.s);
+function fieldPosition(n,t){
+ if(t<=forwardEnd)return position(n,t);
+ if(n===survivor){
+  const q=E((t-dropStart)/(fieldEnd-dropStart));
+  return [M(n.x,CX,q),M(n.y,CY,q),M(n.a,0,q),M(n.s,1.03,q),1];
+ }
+ const q=Q((t-n.fallStart)/n.fallDuration),f=Math.pow(q,1.48);
+ return [n.x+n.drift*.57*E(q)+Math.sin(q*Math.PI)*18,
+         M(n.y,805+n.s*90,f),n.a+n.spin*.45*q,n.s*(1-.12*q),1-E((q-.86)/.14)];
+}
+function drawField(t){
+ for(let pass=0;pass<2;pass++)for(const n of ordered){
+  if(t<n.start||n===survivor&&t>=fieldEnd||n!==survivor&&t>=n.fallStart+n.fallDuration)continue;
+  const moving=t<n.start+n.duration||n!==survivor&&t>=n.fallStart;
+  if((pass===0&&moving)||(pass===1&&!moving))continue;
+  const [x,y,a,s,op]=fieldPosition(n,t);simpleFlower(x,y,a,s,op,n.type,n.seed,n.leaves);
+ }
+}
+function draw(t){
+ g.setTransform(canvas.width/W,0,0,canvas.height/W,0,0);g.globalAlpha=1;g.fillStyle=BG;g.fillRect(0,0,W,W);
+ /* 01 One petal enters from the top, falls gently, and turns into five petals. */
+ if(t<1.42){
+  let q=Q(t/1.42),e=E(q);
+  drawPetal(CX+Math.sin(q*Math.PI*2)*33*(1-q),M(-8,CY,e),M(18,0,e)+Math.sin(q*Math.PI*2)*30*(1-q),M(.75,1.12,e),1,0,3);
+ }else if(t<3.2){
+  let q=Q((t-1.42)/1.78),spin=360*E(q),la=E((q-.72)/.28);
+  leafAround(CX,CY,spin+55,1.04*la,la,0);leafAround(CX,CY,spin+210,.85*la,la,2);
+  for(let i=4;i>=0;i--){let ap=i===0?1:E((q-(i*.13-.02))/.19);drawPetal(CX,CY,spin+i*72,1.12*M(.52,1,ap),ap,0,i)}
+  center(CX,CY,1.12,E((q-.65)/.35),spin,5);
+ }else if(t<fieldEnd){
+  /* 02–04 Complex blossom seeds the first simple flower; the full field then rains downward.
+     The detailed blossom is hidden once the descendants cover its position. */
+  if(t<forwardEnd){
+   let op=1-E((t-5.27)/.62),pulse=(t>=FIRST&&t<FIRST+.92)?Math.sin((t-FIRST)/.92*Math.PI)*.055:0;
+   flower(CX,CY,0,1.12+pulse,op,0,5,true);
+  }
+  drawField(t);
+ }else if(t<recoverEnd){
+  /* 05 All other flowers have fallen away. Hold the last simple flower and restore fine detail
+     in the same position and palette, rather than replacing it with an unrelated flower. */
+  const p=E((t-recoverStart)/(recoverEnd-recoverStart));
+  simpleFlower(CX,CY,0,M(1.03,1.12,p),1-p,0,survivor.seed,survivor.leaves);
+  flower(CX,CY,0,1.12,p,0,5,true,true);
+ }else if(t<mainFallEnd){
+  /* 06 The intact complex blossom falls as a whole. */
+  let q=Q((t-recoverEnd)/(mainFallEnd-recoverEnd)),e=E(q);
+  flower(CX+Math.sin(q*Math.PI)*12,M(CY,405,e),M(0,-12,e),1.12,1,0,5,true,true);
+ }else if(t<splitEnd){
+  /* 07 It continues downward and releases four petals, revealing the last petal. */
+  let q=Q((t-mainFallEnd)/(splitEnd-mainFallEnd)),baseY=M(405,476,E(q)),baseA=M(-12,8,E(q)),u=t-mainFallEnd;
+  leafAround(CX,baseY,baseA+55,1.04*(1-E(u/.33)),1-E(u/.33),0);
+  leafAround(CX,baseY,baseA+210,.85*(1-E(u/.4)),1-E(u/.4),2);
+  for(let i=4;i>=1;i--){
+   let f=Q((u-(4-i)*.13)/.82),e=E(f),a=i*72*Math.PI/180;
+   drawPetal(CX+Math.sin(a)*90*e+Math.sin(f*3)*17,baseY-Math.cos(a)*42*e+350*f*f,
+    baseA+i*72+f*(i%2===0?105:-100),1.12-.16*e,1-E((f-.61)/.39),0,i);
+  }
+  drawPetal(CX,baseY,baseA,M(1.12,.95,E(q)),1,0,3);
+  center(CX,baseY,1.12,1-E(u/.55),baseA,5);
+ }else{
+  /* 08 The final petal floats down beyond the edge; the next loop starts from above. */
+  let q=Q((t-splitEnd)/(D-splitEnd)),e=E(q);
+  drawPetal(CX+Math.sin(q*Math.PI*1.8)*24,M(476,785,Math.pow(q,1.12)),M(8,22,e)+Math.sin(q*Math.PI*2)*18,M(.95,.75,e),1,0,3);
+ }
+}
+let elapsed=0,last=performance.now(),paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const demoTime=new URLSearchParams(location.search).get('t');if(demoTime!==null&&Number.isFinite(Number(demoTime))){elapsed=Q(Number(demoTime)/D)*D;paused=true;}
+function resize(){let size=Math.min(innerWidth,innerHeight),d=Math.min(devicePixelRatio||1,3);canvas.width=canvas.height=Math.max(1,Math.round(size*d));draw(elapsed)}
+function loop(now){if(!paused){elapsed=(elapsed+(now-last)/1000)%D;draw(elapsed)}last=now;requestAnimationFrame(loop)}
+canvas.addEventListener('click',()=>{paused=!paused});canvas.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();paused=!paused}if(e.key.toLowerCase()==='r'){elapsed=0;draw(elapsed)}});
+window.addEventListener('resize',resize);resize();requestAnimationFrame(loop);
+
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data||e.data.type!=='motion-room-state')return;paused=!e.data.play;last=performance.now();});
+</script>
+</body>
+</html>
+
+
+
+

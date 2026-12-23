@@ -1748,7 +1748,7 @@ body.case-view > :is(.skip-link, .site-header, #main-content, .site-footer) { di
 </dialog>
 <script>
 (()=>{const dialog=document.getElementById('motion-portfolio-dialog'),entry=document.querySelector('.motion-entry'),back=document.getElementById('motion-portfolio-back');let frame=document.getElementById('motion-portfolio-frame'),previous=location.hash==='#motion'?'#home':location.hash,previousOverflow='',returnFocus=false;
-function openMotion(){if(dialog.open)return;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const nextFrame=frame.cloneNode(false);nextFrame.src='./motion/index.html';frame.replaceWith(nextFrame);frame=nextFrame;dialog.showModal();back.focus({preventScroll:true})}
+function openMotion(){if(dialog.open)return;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const nextFrame=frame.cloneNode(false);nextFrame.src='./motion/index.html?v=20261223-view-only';frame.replaceWith(nextFrame);frame=nextFrame;dialog.showModal();back.focus({preventScroll:true})}
 function closeMotion(){if(!dialog.open)return;dialog.close();const blankFrame=frame.cloneNode(false);blankFrame.removeAttribute('src');frame.replaceWith(blankFrame);frame=blankFrame;document.body.style.overflow=previousOverflow;if(returnFocus){entry.focus({preventScroll:true});returnFocus=false}}
 function syncMotion(){if(location.hash==='#motion'&&!new URLSearchParams(location.search).has('project'))openMotion();else closeMotion()}
 function backToGallery(){if(location.hash==='#motion')history.replaceState(history.state,'',location.pathname+location.search+(previous||'#home'));closeMotion()}

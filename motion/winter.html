@@ -7,14 +7,14 @@
 <style>
 *{box-sizing:border-box}html,body{padding:0;margin:0;width:100%;height:100%;overflow:hidden;background:#b9dced}
 body{display:grid;place-items:center}
-canvas{width:min(100vw,100vh);height:min(100vw,100vh);display:block;outline:none}
+canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;width:min(100vw,100vh);height:min(100vw,100vh);display:block;outline:none}
 canvas:focus-visible{outline:2px solid #527f9c;outline-offset:-3px}
 </style>
 </head>
 <body>
-<canvas id="scene" role="img" aria-label="松树积雪、抖落雪花，镜头聚焦其中一片并持续跟拍它飘落至树梢，形成同一片雪花贯穿首尾的循环。" tabindex="0"></canvas>
+<canvas id="scene" role="img" aria-label="松树积雪、抖落雪花，镜头聚焦其中一片并持续跟拍它飘落至树梢，形成同一片雪花贯穿首尾的循环。"></canvas>
 <script>
-/* Original winter illustration. No external assets; click to pause, R to restart. */
+/* Original winter illustration. No external assets; continuous loop. */
 const canvas=document.getElementById('scene'),g=canvas.getContext('2d',{alpha:false});
 const W=640,H=640,CX=320,BASE=543,D=14.1;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),E=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
@@ -293,17 +293,15 @@ function draw(t){
  t=((t%D)+D)%D;
  g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);background(t);tree(t);snowfall(t);shed(t);focusSnow(t);daughterSnow(t);trackingSnow(t);g.globalAlpha=1;
 }
-let elapsed=0,last=performance.now(),paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const demoTime=new URLSearchParams(location.search).get('t');
-if(demoTime!==null&&Number.isFinite(Number(demoTime))){elapsed=Number(demoTime);paused=true}
+let elapsed=0,last=performance.now(),paused=false;
 function resize(){let s=Math.min(innerWidth,innerHeight),d=Math.min(devicePixelRatio||1,2.5);canvas.width=canvas.height=Math.max(1,Math.round(s*d));draw(elapsed)}
 function loop(now){if(!paused){elapsed=(elapsed+(now-last)/1000)%D;draw(elapsed)}last=now;requestAnimationFrame(loop)}
-canvas.addEventListener('click',()=>{paused=!paused});
-canvas.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();paused=!paused}if(e.key.toLowerCase()==='r'){elapsed=0;draw(elapsed)}});
+
 window.addEventListener('resize',resize);resize();requestAnimationFrame(loop);
-window.renderFrame=(t,size=640)=>{paused=true;canvas.width=canvas.height=size;draw(t);return canvas.toDataURL('image/png')};
 
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data||e.data.type!=='motion-room-state')return;paused=!e.data.play;last=performance.now();});
+
+document.addEventListener('contextmenu',e=>e.preventDefault(),true);document.addEventListener('dragstart',e=>e.preventDefault(),true);
 </script>
 </body>
 </html>
